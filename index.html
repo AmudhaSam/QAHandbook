@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Master Handbook — Complete Quality Engineering Reference</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.9.0/tabler-icons.min.css">
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f4;
+    --bg-tertiary: #f0efed;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b6b6b;
+    --text-tertiary: #a0a0a0;
+    --border-light: rgba(0,0,0,0.1);
+    --border-medium: rgba(0,0,0,0.18);
+    --border-strong: rgba(0,0,0,0.28);
+    --blue-50: #E6F1FB; --blue-600: #185FA5; --blue-800: #0C447C;
+    --teal-50: #E1F5EE; --teal-600: #0F6E56; --teal-800: #085041;
+    --purple-50: #EEEDFE; --purple-600: #534AB7; --purple-800: #3C3489;
+    --amber-50: #FAEEDA; --amber-600: #854F0B; --amber-800: #633806;
+    --coral-50: #FAECE7; --coral-600: #993C1D;
+    --green-50: #EAF3DE; --green-600: #3B6D11;
+    --pink-50: #FBEAF0; --pink-600: #993556;
+    --red-50: #FCEBEB; --red-600: #A32D2D;
+    --gray-50: #F1EFE8; --gray-600: #5F5E5A;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --font-mono: 'Courier New', monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1e1e1e;
+      --bg-secondary: #2a2a2a;
+      --bg-tertiary: #242424;
+      --text-primary: #e8e8e8;
+      --text-secondary: #a0a0a0;
+      --text-tertiary: #666666;
+      --border-light: rgba(255,255,255,0.1);
+      --border-medium: rgba(255,255,255,0.18);
+      --border-strong: rgba(255,255,255,0.28);
+      --blue-50: #0c2a45; --blue-600: #5b9fd6; --blue-800: #93c4f0;
+      --teal-50: #04342c; --teal-600: #3db891; --teal-800: #7dd4b8;
+      --purple-50: #1e1b4a; --purple-600: #8b85d6; --purple-800: #b8b3ec;
+      --amber-50: #2d1c06; --amber-600: #d4900f; --amber-800: #f0bc5e;
+      --coral-50: #2d1408; --coral-600: #d4724a;
+      --green-50: #162808; --green-600: #6bb83a;
+      --pink-50: #2a0d1a; --pink-600: #d46b8e;
+      --red-50: #2a0c0c; --red-600: #e07070;
+      --gray-50: #2a2a28; --gray-600: #9a9a94;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .wrapper { max-width: 980px; margin: 0 auto; padding: 0 20px 4rem; }
+
+  /* HEADER */
+  .site-header {
+    background: var(--bg-primary);
+    border-bottom: 0.5px solid var(--border-light);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .logo-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: var(--blue-600); display: flex; align-items: center;
+    justify-content: center; color: white; font-size: 18px; flex-shrink: 0;
+  }
+  .logo-text { font-size: 16px; font-weight: 500; color: var(--text-primary); }
+  .logo-sub { font-size: 11px; color: var(--text-secondary); margin-top: 1px; }
+  .header-meta { display: flex; gap: 12px; align-items: center; }
+  .hm-badge {
+    display: flex; align-items: center; gap: 5px;
+    background: var(--bg-secondary); border: 0.5px solid var(--border-light);
+    border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--text-secondary);
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 2rem 2rem 1.75rem;
+    margin: 1.5rem 0 1rem;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue-50); color: var(--blue-600);
+    border-radius: 20px; padding: 4px 14px; font-size: 12px;
+    font-weight: 500; margin-bottom: 1rem;
+  }
+  .hero h1 { font-size: 26px; font-weight: 600; line-height: 1.3; margin-bottom: .5rem; }
+  .hero p { font-size: 15px; color: var(--text-secondary); max-width: 640px; }
+  .hero-meta { display: flex; gap: 1.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .meta-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+
+  /* NAV */
+  .nav-bar {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    margin-bottom: 1.5rem;
+  }
+  .pill {
+    padding: 6px 14px; border-radius: 20px; font-size: 13px;
+    border: 0.5px solid var(--border-light);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer; transition: all .15s; font-family: inherit;
+  }
+  .pill:hover { background: var(--bg-secondary); color: var(--text-primary); border-color: var(--border-medium); }
+  .pill.active { background: var(--text-primary); color: var(--bg-primary); border-color: var(--text-primary); }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 1.5rem; }
+  .section-icon {
+    width: 42px; height: 42px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .si-blue { background: var(--blue-50); color: var(--blue-600); }
+  .si-teal { background: var(--teal-50); color: var(--teal-600); }
+  .si-purple { background: var(--purple-50); color: var(--purple-600); }
+  .si-amber { background: var(--amber-50); color: var(--amber-600); }
+  .si-coral { background: var(--coral-50); color: var(--coral-600); }
+  .si-green { background: var(--green-50); color: var(--green-600); }
+  .si-pink { background: var(--pink-50); color: var(--pink-600); }
+  .section-title { font-size: 20px; font-weight: 600; }
+  .section-sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* GRIDS */
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; margin-bottom: 1.25rem; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 1.25rem; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 1.25rem; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+
+  /* CARDS */
+  .card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+  }
+  .card h3 {
+    font-size: 14px; font-weight: 600; margin-bottom: .75rem;
+    display: flex; align-items: center; gap: 8px; color: var(--text-primary);
+  }
+  .card h3 i { font-size: 16px; color: var(--text-secondary); }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li {
+    font-size: 13px; color: var(--text-secondary);
+    padding: 5px 0; border-bottom: 0.5px solid var(--border-light);
+    display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+  }
+  .card ul li:last-child { border-bottom: none; }
+  .card ul li::before { content: "›"; color: var(--text-tertiary); flex-shrink: 0; margin-top: 1px; }
+  .card ul li strong { color: var(--text-primary); font-weight: 500; }
+
+  /* STAT */
+  .stat {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    padding: .875rem; text-align: center;
+  }
+  .stat-num { font-size: 24px; font-weight: 600; }
+  .stat-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* TAGS */
+  .tag {
+    display: inline-block; padding: 2px 8px;
+    border-radius: 4px; font-size: 11px; font-weight: 500; margin: 2px;
+  }
+  .tag-blue { background: var(--blue-50); color: var(--blue-600); }
+  .tag-teal { background: var(--teal-50); color: var(--teal-600); }
+  .tag-purple { background: var(--purple-50); color: var(--purple-600); }
+  .tag-amber { background: var(--amber-50); color: var(--amber-600); }
+  .tag-coral { background: var(--coral-50); color: var(--coral-600); }
+  .tag-green { background: var(--green-50); color: var(--green-600); }
+  .tag-pink { background: var(--pink-50); color: var(--pink-600); }
+  .tag-gray { background: var(--bg-secondary); color: var(--text-secondary); border: 0.5px solid var(--border-light); }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+  .badge-success { background: var(--green-50); color: var(--green-600); }
+  .badge-warning { background: var(--amber-50); color: var(--amber-600); }
+  .badge-danger { background: var(--red-50); color: var(--red-600); }
+  .badge-info { background: var(--blue-50); color: var(--blue-600); }
+
+  /* TIP BOX */
+  .tip-box {
+    background: var(--bg-secondary);
+    border-left: 3px solid var(--blue-600);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: .875rem 1rem;
+    margin: 1rem 0;
+    font-size: 13px; color: var(--text-secondary); line-height: 1.7;
+  }
+  .tip-box strong { color: var(--text-primary); font-weight: 500; }
+  .tip-teal { border-left-color: var(--teal-600); }
+
+  /* ACCORDION */
+  .accordion {
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden; margin-bottom: 10px;
+  }
+  .acc-header {
+    padding: .875rem 1.25rem;
+    display: flex; align-items: center; justify-content: space-between;
+    cursor: pointer; font-size: 14px; font-weight: 500;
+    background: var(--bg-primary); user-select: none;
+    border: none; width: 100%; text-align: left; color: var(--text-primary);
+    font-family: inherit;
+  }
+  .acc-header:hover { background: var(--bg-secondary); }
+  .acc-header i.arr { font-size: 14px; color: var(--text-secondary); transition: transform .2s; }
+  .acc-header.open i.arr { transform: rotate(180deg); }
+  .acc-body {
+    padding: 0 1.25rem 1rem; font-size: 13px;
+    color: var(--text-secondary); line-height: 1.7; display: none;
+    background: var(--bg-primary);
+  }
+  .acc-body.open { display: block; }
+  .acc-body ul { padding-left: 1.25rem; }
+  .acc-body ul li { padding: 3px 0; }
+  .acc-body strong { color: var(--text-primary); font-weight: 500; }
+
+  /* CODE BLOCKS */
+  .quick-ref { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 12px; }
+  .qr-title { font-size: 13px; font-weight: 500; margin-bottom: .5rem; display: flex; align-items: center; gap: 8px; }
+  .qr-title i { font-size: 15px; color: var(--text-secondary); }
+  .qr-code {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: 6px; padding: .75rem 1rem;
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--text-secondary); line-height: 1.9;
+    overflow-x: auto; white-space: pre;
+  }
+
+  /* TOOLS */
+  .tool-card {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem; transition: border-color .15s;
+  }
+  .tool-card:hover { border-color: var(--border-medium); }
+  .tool-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; color: var(--text-primary); }
+  .tool-desc { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.5; }
+  .tool-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+  .level-bar { height: 4px; border-radius: 2px; background: var(--bg-secondary); overflow: hidden; }
+  .level-fill { height: 100%; border-radius: 2px; background: var(--blue-600); }
+
+  /* SEARCH */
+  .search-wrap { position: relative; margin-bottom: 1rem; }
+  .search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text-tertiary); pointer-events: none; }
+  .search-box {
+    width: 100%; padding: 9px 14px 9px 38px;
+    border: 0.5px solid var(--border-medium);
+    border-radius: var(--radius-md); font-size: 13px;
+    background: var(--bg-primary); color: var(--text-primary);
+    font-family: inherit; outline: none;
+  }
+  .search-box:focus { border-color: var(--blue-600); box-shadow: 0 0 0 3px rgba(24,95,165,0.12); }
+
+  /* CHECKLIST */
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0; border-bottom: 0.5px solid var(--border-light);
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px; height: 18px; border-radius: 4px;
+    border: 1.5px solid var(--border-strong);
+    flex-shrink: 0; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .15s; margin-top: 2px; background: var(--bg-primary);
+  }
+  .check-box.checked { background: var(--blue-600); border-color: var(--blue-600); }
+  .check-box.checked::after { content: "✓"; font-size: 11px; color: white; font-weight: 700; }
+  .check-label { font-size: 14px; color: var(--text-secondary); line-height: 1.5; cursor: pointer; flex: 1; }
+  .check-label.checked { text-decoration: line-through; color: var(--text-tertiary); }
+  .progress-bar { height: 6px; background: var(--bg-secondary); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+  .progress-fill { height: 100%; border-radius: 3px; background: var(--blue-600); transition: width .3s; }
+  .progress-text { font-size: 12px; color: var(--text-secondary); margin-bottom: 8px; }
+  .checklist-container {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+  select {
+    padding: 8px 14px; border: 0.5px solid var(--border-medium);
+    border-radius: var(--radius-md); font-size: 13px;
+    background: var(--bg-primary); color: var(--text-primary);
+    font-family: inherit; cursor: pointer; outline: none;
+  }
+  select:focus { border-color: var(--blue-600); }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ""; position: absolute; left: 7px; top: 0; bottom: 0; width: 1px; background: var(--border-light); }
+  .tl-item { position: relative; margin-bottom: 1.25rem; }
+  .tl-dot { position: absolute; left: -1.75rem; top: 4px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--bg-primary); }
+  .tl-blue { background: var(--blue-600); }
+  .tl-teal { background: var(--teal-600); }
+  .tl-purple { background: var(--purple-600); }
+  .tl-amber { background: var(--amber-600); }
+  .tl-title { font-size: 13px; font-weight: 500; margin-bottom: 3px; color: var(--text-primary); }
+  .tl-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+
+  /* INTERVIEW */
+  .interview-q {
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem; margin-bottom: 10px;
+  }
+  .iq-question { font-size: 14px; font-weight: 500; display: flex; align-items: flex-start; gap: 8px; color: var(--text-primary); }
+  .iq-question i { font-size: 16px; color: var(--blue-600); flex-shrink: 0; margin-top: 2px; }
+  .iq-answer {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.7;
+    display: none; margin-top: 10px; padding-top: 10px;
+    border-top: 0.5px solid var(--border-light);
+  }
+  .iq-answer.show { display: block; }
+  .show-ans {
+    font-size: 12px; color: var(--blue-600); cursor: pointer;
+    background: none; border: none; padding: 0; margin-top: 8px;
+    font-family: inherit; display: block;
+  }
+  .show-ans:hover { text-decoration: underline; }
+
+  /* ROADMAP */
+  .roadmap-phase {
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem; margin-bottom: 12px;
+    background: var(--bg-primary);
+  }
+  .phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: .75rem; }
+  .phase-num {
+    width: 30px; height: 30px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .phase-title { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+  .phase-period { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .phase-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* CONFIDENCE */
+  .confidence-meter { margin: 1.5rem 0; }
+  .cm-label {
+    font-size: 13px; font-weight: 500; margin-bottom: .4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cm-label span:last-child { font-size: 11px; color: var(--text-secondary); font-weight: 400; }
+  .cm-bar { height: 8px; border-radius: 4px; background: var(--bg-secondary); overflow: hidden; margin-bottom: .875rem; }
+  .cm-fill { height: 100%; border-radius: 4px; transition: width .8s ease; }
+  .mindset-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 1.5rem; }
+  .mindset-card {
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 1.25rem;
+    background: var(--bg-primary);
+  }
+  .mindset-card h4 {
+    font-size: 14px; font-weight: 600; margin-bottom: .5rem;
+    display: flex; align-items: center; gap: 8px; color: var(--text-primary);
+  }
+  .mindset-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* OWASP GRID */
+  .owasp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: .75rem; }
+  .owasp-item { font-size: 12px; padding: 7px 0; border-bottom: 0.5px solid var(--border-light); color: var(--text-secondary); }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 3rem; padding: 1.5rem 0;
+    border-top: 0.5px solid var(--border-light);
+    text-align: center; font-size: 12px; color: var(--text-tertiary);
+  }
+  .footer strong { color: var(--text-secondary); font-weight: 500; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .stat-row { grid-template-columns: repeat(2, 1fr); }
+    .hero h1 { font-size: 20px; }
+    .header-meta { display: none; }
+    .owasp-grid { grid-template-columns: 1fr; }
+    .acc-body .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+      <div>
+        <div class="logo-text">QA Master Handbook</div>
+        <div class="logo-sub">Quality Engineering Reference</div>
+      </div>
+    </a>
+    <div class="header-meta">
+      <span class="hm-badge"><i class="ti ti-clock" style="font-size:13px"></i> 10-year reference</span>
+      <span class="hm-badge"><i class="ti ti-tools" style="font-size:13px"></i> 50+ tools</span>
+      <span class="hm-badge"><i class="ti ti-award" style="font-size:13px"></i> 12+ years expertise</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrapper">
+
+  <div class="hero">
+    <div class="hero-badge"><i class="ti ti-shield-check" style="font-size:13px"></i> Professional Handbook</div>
+    <h1>The Complete Quality Engineering Reference</h1>
+    <p>Your professional companion for manual testing, automation, and everything in between. Built for senior QA engineers, maintained for the next decade.</p>
+    <div class="hero-meta">
+      <span class="meta-item"><i class="ti ti-clock"></i> 10-year reference</span>
+      <span class="meta-item"><i class="ti ti-tools"></i> 50+ tools covered</span>
+      <span class="meta-item"><i class="ti ti-checklist"></i> Interactive checklists</span>
+      <span class="meta-item"><i class="ti ti-heart"></i> Confidence kit included</span>
+    </div>
+  </div>
+
+  <nav class="nav-bar" aria-label="Handbook sections">
+    <button class="pill active" onclick="showSection('overview', this)">Overview</button>
+    <button class="pill" onclick="showSection('manual', this)">Manual Testing</button>
+    <button class="pill" onclick="showSection('automation', this)">Automation</button>
+    <button class="pill" onclick="showSection('tools', this)">Tools</button>
+    <button class="pill" onclick="showSection('checklist', this)">Checklists</button>
+    <button class="pill" onclick="showSection('api', this)">API Testing</button>
+    <button class="pill" onclick="showSection('perf', this)">Performance</button>
+    <button class="pill" onclick="showSection('security', this)">Security</button>
+    <button class="pill" onclick="showSection('ci', this)">CI/CD</button>
+    <button class="pill" onclick="showSection('interview', this)">Interview Prep</button>
+    <button class="pill" onclick="showSection('roadmap', this)">10-Year Roadmap</button>
+    <button class="pill" onclick="showSection('mindset', this)">Confidence Kit</button>
+  </nav>
+
+  <!-- ============================== OVERVIEW ============================== -->
+  <section class="section active" id="overview">
+    <div class="section-header">
+      <div class="section-icon si-blue"><i class="ti ti-layout-dashboard"></i></div>
+      <div>
+        <div class="section-title">QA Engineering Overview</div>
+        <div class="section-sub">The full spectrum of quality engineering disciplines</div>
+      </div>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">7</div><div class="stat-lbl">Testing layers</div></div>
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-lbl">Tools covered</div></div>
+      <div class="stat"><div class="stat-num">12</div><div class="stat-lbl">Sections</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-lbl">Confidence boost</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ti ti-sitemap"></i> Testing Pyramid</h3>
+        <ul>
+          <li>Unit Tests — fast, isolated, developers own them</li>
+          <li>Integration Tests — component interaction validation</li>
+          <li>API / Contract Tests — service boundary verification</li>
+          <li>UI / E2E Tests — user journey automation</li>
+          <li>Exploratory Testing — human-driven discovery</li>
+          <li>Performance &amp; Load Testing — scalability verification</li>
+          <li>Security Testing — vulnerability and threat analysis</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-target"></i> Core QA Responsibilities</h3>
+        <ul>
+          <li>Test strategy &amp; planning from requirements</li>
+          <li>Risk-based test prioritization</li>
+          <li>Defect lifecycle management</li>
+          <li>Test environment &amp; data management</li>
+          <li>Automation framework design &amp; maintenance</li>
+          <li>CI/CD pipeline quality gates</li>
+          <li>Metrics, reporting &amp; quality advocacy</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-certificate"></i> Key Certifications</h3>
+        <ul>
+          <li>ISTQB Foundation / Advanced / Expert</li>
+          <li>CSTE — Certified Software Tester</li>
+          <li>Selenium / Cypress / Playwright certifications</li>
+          <li>AWS / Azure / GCP (cloud-native testing)</li>
+          <li>PMP / Scrum Master (process leadership)</li>
+          <li>OWASP Testing Guide mastery</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-trending-up"></i> Senior QA Skills Matrix</h3>
+        <ul>
+          <li>Test architecture &amp; framework design</li>
+          <li>Shift-left and shift-right testing advocacy</li>
+          <li>Stakeholder communication &amp; metrics</li>
+          <li>Mentoring junior testers</li>
+          <li>Risk analysis &amp; mitigation planning</li>
+          <li>Process improvement (kaizen mindset)</li>
+          <li>AI/ML-assisted testing strategy</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Veteran insight:</strong> After 12 years, your most valuable skill is not knowing how to write a test — it's knowing which tests NOT to write, and why. Risk-based testing is the senior engineer's superpower.</div>
+  </section>
+
+  <!-- ============================== MANUAL ============================== -->
+  <section class="section" id="manual">
+    <div class="section-header">
+      <div class="section-icon si-teal"><i class="ti ti-user-check"></i></div>
+      <div>
+        <div class="section-title">Manual Testing Mastery</div>
+        <div class="section-sub">Techniques, approaches, and design methods</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ti ti-math"></i> Test Design Techniques</h3>
+        <ul>
+          <li><strong>Equivalence Partitioning</strong> — divide inputs into valid/invalid classes</li>
+          <li><strong>Boundary Value Analysis</strong> — test edges of input ranges</li>
+          <li><strong>Decision Tables</strong> — complex business rule combinations</li>
+          <li><strong>State Transition Testing</strong> — system state changes</li>
+          <li><strong>Pairwise / All-pairs</strong> — combinatorial reduction</li>
+          <li><strong>Error Guessing</strong> — experience-based exploration</li>
+          <li><strong>Cause-Effect Graphing</strong> — input-output mapping</li>
+          <li><strong>Use Case Testing</strong> — end-to-end scenario coverage</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-compass"></i> Exploratory Testing</h3>
+        <ul>
+          <li><strong>Session-Based Testing (SBTM)</strong> — time-boxed charters</li>
+          <li><strong>Tour metaphors</strong> — feature, complexity, risk tours</li>
+          <li><strong>Mind mapping</strong> — visual test ideation</li>
+          <li><strong>Persona-based testing</strong> — different user archetypes</li>
+          <li><strong>Rapid Software Testing (RST)</strong> — heuristic frameworks</li>
+          <li>HTSM heuristics — history, image, comparable products</li>
+          <li>Note-taking &amp; time logging during sessions</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-file-description"></i> Test Case Best Practices</h3>
+        <ul>
+          <li>One verification per test case (atomic)</li>
+          <li>Clear preconditions and test data stated</li>
+          <li>Expected results must be specific, never vague</li>
+          <li>Independent execution order</li>
+          <li>Include positive, negative, and edge cases</li>
+          <li>Peer-review before execution</li>
+          <li>Version control your test cases</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-bug"></i> Defect Reporting Excellence</h3>
+        <ul>
+          <li><strong>Title:</strong> component + action + result format</li>
+          <li><strong>Steps:</strong> numbered, reproducible, minimal</li>
+          <li><strong>Actual vs Expected:</strong> always explicit</li>
+          <li><strong>Severity vs Priority:</strong> understand the difference</li>
+          <li>Screenshots, logs, network traces attached</li>
+          <li>Environment details: OS, browser, build number</li>
+          <li>Root cause hypothesis when known</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>🧪 Types of Testing You Must Know</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr;gap:8px 24px">
+          <div><strong>Functional:</strong> Smoke, Sanity, Regression, UAT, Integration, System</div>
+          <div><strong>Non-functional:</strong> Performance, Load, Stress, Soak, Spike, Volume</div>
+          <div><strong>Structural:</strong> White-box, Unit, Code Coverage, Mutation</div>
+          <div><strong>Specialized:</strong> Accessibility (WCAG), Security, Localization, Usability</div>
+          <div><strong>Change-related:</strong> Regression, Re-test, Confirmation, Maintenance</div>
+          <div><strong>Modern:</strong> Chaos engineering, Contract, Shift-left, Shadow testing</div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>📊 Test Metrics That Matter</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <ul>
+          <li><strong>Test Coverage %</strong> — requirements, code, risk covered</li>
+          <li><strong>Defect Detection Efficiency (DDE)</strong> — bugs found in QA vs production</li>
+          <li><strong>Defect Removal Efficiency (DRE)</strong> — % defects caught before release</li>
+          <li><strong>Mean Time to Detect (MTTD)</strong> — how fast bugs are found</li>
+          <li><strong>Test Execution Rate</strong> — planned vs executed tests</li>
+          <li><strong>Pass / Fail Rate</strong> — health of the build</li>
+          <li><strong>Escaped Defect Rate</strong> — production bugs post-release</li>
+          <li><strong>Automation ROI</strong> — time saved vs investment cost</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Pro tip:</strong> Always tie your metrics to business impact. "We caught 47 critical bugs before release" is far more compelling to leadership than "test coverage is 83%".</div>
+  </section>
+
+  <!-- ============================== AUTOMATION ============================== -->
+  <section class="section" id="automation">
+    <div class="section-header">
+      <div class="section-icon si-purple"><i class="ti ti-robot"></i></div>
+      <div>
+        <div class="section-title">Automation Engineering</div>
+        <div class="section-sub">Frameworks, patterns, and best practices</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ti ti-building"></i> Framework Design Patterns</h3>
+        <ul>
+          <li><strong>Page Object Model (POM)</strong> — UI abstraction layer</li>
+          <li><strong>Page Factory</strong> — lazy initialization of POM</li>
+          <li><strong>Screenplay Pattern</strong> — actor-task-question model</li>
+          <li><strong>Fluent Interface</strong> — method chaining for readability</li>
+          <li><strong>Data-Driven Testing (DDT)</strong> — external data sources</li>
+          <li><strong>Keyword-Driven Testing</strong> — reusable action keywords</li>
+          <li><strong>Hybrid Framework</strong> — combining DDT + keyword</li>
+          <li><strong>BDD Framework</strong> — Given/When/Then with Gherkin</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-code"></i> What to Automate</h3>
+        <ul>
+          <li>Regression suites — frequently executed tests</li>
+          <li>Smoke &amp; sanity checks — every build</li>
+          <li>Data-driven scenarios — many input combinations</li>
+          <li>Repetitive, high-volume, low-creativity tests</li>
+          <li>Cross-browser / cross-platform matrix</li>
+          <li>API contract validation</li>
+          <li><em>Not:</em> exploratory, one-time, frequently changing UI</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-adjustments"></i> Automation Best Practices</h3>
+        <ul>
+          <li>Use unique, stable locators (data-testid preferred)</li>
+          <li>Avoid hard-coded waits — use explicit waits/conditions</li>
+          <li>Tests must be independent and idempotent</li>
+          <li>Clear test names: describe what, not how</li>
+          <li>Setup/teardown via hooks, not test logic</li>
+          <li>Parameterize test data, never hard-code</li>
+          <li>Screenshot on failure, video for flaky tests</li>
+          <li>Treat test code with same quality as production code</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-alert-triangle"></i> Handling Flaky Tests</h3>
+        <ul>
+          <li>Root cause: timing, environment, test coupling, data</li>
+          <li>Quarantine flaky tests — don't ignore them</li>
+          <li>Add retry logic (max 2) at framework level</li>
+          <li>Use network interception to mock slow APIs</li>
+          <li>Isolate test data per test run</li>
+          <li>Monitor flakiness rate as a quality metric</li>
+          <li>Invest in test infrastructure stability</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>⚡ Playwright vs Cypress vs Selenium — When to Use</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="two-col" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:10px">
+          <div><strong style="color:var(--blue-600)">Playwright</strong><br><br>Best for: modern web, multi-browser, shadow DOM, parallel execution, mobile emulation, TypeScript-first teams.</div>
+          <div><strong style="color:var(--teal-600)">Cypress</strong><br><br>Best for: developer-facing testing, fast feedback loop, excellent DX, single-origin apps, real-time reload.</div>
+          <div><strong style="color:var(--purple-600)">Selenium</strong><br><br>Best for: legacy systems, enterprise environments, multi-language teams, existing infrastructure investment.</div>
+        </div>
+        <p>Rule of thumb: New project in 2025+? Start with Playwright. Legacy enterprise? Keep Selenium. Developer-led testing culture? Cypress.</p>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>📱 Mobile Test Automation</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <ul>
+          <li><strong>Appium</strong> — cross-platform (iOS + Android), WebDriver protocol</li>
+          <li><strong>XCUITest</strong> — Apple native, fastest for iOS</li>
+          <li><strong>Espresso</strong> — Google native, tightly integrated with Android</li>
+          <li><strong>Detox</strong> — React Native, end-to-end, gray-box approach</li>
+          <li><strong>AWS Device Farm / Firebase Test Lab</strong> — real device cloud testing</li>
+          <li>Key challenges: device fragmentation, battery/network states, push notifications, biometric auth</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>🏗️ Selenium 4 Grid Architecture</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="quick-ref">
+          <div class="qr-title"><i class="ti ti-code"></i> Selenium Grid Commands</div>
+          <div class="qr-code">Hub → Router → Distributor → Session Map
+Node → Slot → Browser Instance
+
+# Standalone (local dev)
+java -jar selenium-server.jar standalone
+
+# Distributed Grid
+java -jar selenium-server.jar hub
+java -jar selenium-server.jar node --hub http://hub:4444
+
+# Docker Grid (recommended)
+docker-compose -f docker-compose-v3.yml up</div>
+        </div>
+        <p>Key concepts: WebDriver protocol (W3C), BiDi (CDP), shadow DOM traversal, iframe switching, stale element handling, action chains for complex interactions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== TOOLS ============================== -->
+  <section class="section" id="tools">
+    <div class="section-header">
+      <div class="section-icon si-amber"><i class="ti ti-tools"></i></div>
+      <div>
+        <div class="section-title">Tools Arsenal</div>
+        <div class="section-sub">The complete toolkit of a senior QA engineer</div>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <i class="ti ti-search"></i>
+      <input class="search-box" type="text" placeholder="Search tools by name or category..." oninput="filterTools(this.value)" aria-label="Search tools">
+    </div>
+    <div id="tools-grid" class="grid3">
+      <div class="tool-card" data-tags="selenium automation web java python grid"><div class="tool-name">Selenium WebDriver</div><div class="tool-desc">Industry-standard web automation. W3C protocol, multi-language support, Selenium 4 with Grid, CDP, and RelativeLocators.</div><div class="tool-tags"><span class="tag tag-blue">Automation</span><span class="tag tag-gray">Web</span><span class="tag tag-gray">Java/Python</span></div><div class="level-bar"><div class="level-fill" style="width:95%"></div></div></div>
+      <div class="tool-card" data-tags="playwright automation web typescript microsoft modern"><div class="tool-name">Playwright</div><div class="tool-desc">Modern E2E testing by Microsoft. Auto-wait, network interception, multi-browser, trace viewer, codegen tool.</div><div class="tool-tags"><span class="tag tag-purple">Automation</span><span class="tag tag-blue">Web</span><span class="tag tag-gray">TypeScript</span></div><div class="level-bar"><div class="level-fill" style="width:90%"></div></div></div>
+      <div class="tool-card" data-tags="cypress automation web javascript frontend developer"><div class="tool-name">Cypress</div><div class="tool-desc">Developer-first E2E framework. Real-time reload, time-travel debugging, built-in assertions and mocking.</div><div class="tool-tags"><span class="tag tag-teal">Automation</span><span class="tag tag-gray">Web</span><span class="tag tag-gray">JavaScript</span></div><div class="level-bar"><div class="level-fill" style="width:85%"></div></div></div>
+      <div class="tool-card" data-tags="postman api rest testing manual newman collection"><div class="tool-name">Postman</div><div class="tool-desc">API design, testing, mocking, monitoring. Collections, environments, Newman CLI runner for CI pipelines.</div><div class="tool-tags"><span class="tag tag-amber">API</span><span class="tag tag-gray">Manual</span><span class="tag tag-gray">CLI</span></div><div class="level-bar"><div class="level-fill" style="width:95%"></div></div></div>
+      <div class="tool-card" data-tags="jmeter performance load apache stress testing"><div class="tool-name">Apache JMeter</div><div class="tool-desc">Performance and load testing. Thread groups, samplers, listeners, distributed testing, rich plugins ecosystem.</div><div class="tool-tags"><span class="tag tag-coral">Performance</span><span class="tag tag-gray">Load</span></div><div class="level-bar"><div class="level-fill" style="width:80%"></div></div></div>
+      <div class="tool-card" data-tags="k6 performance load javascript grafana modern code"><div class="tool-name">k6</div><div class="tool-desc">Modern load testing as code. JavaScript scripting, CI-friendly, Grafana integration, thresholds, scenarios.</div><div class="tool-tags"><span class="tag tag-coral">Performance</span><span class="tag tag-green">Modern</span></div><div class="level-bar"><div class="level-fill" style="width:75%"></div></div></div>
+      <div class="tool-card" data-tags="jira bug tracking defect management atlassian project"><div class="tool-name">Jira</div><div class="tool-desc">Defect &amp; project tracking. Custom workflows, dashboards, Xray/Zephyr plugins for test management.</div><div class="tool-tags"><span class="tag tag-blue">Management</span><span class="tag tag-gray">Defects</span></div><div class="level-bar"><div class="level-fill" style="width:95%"></div></div></div>
+      <div class="tool-card" data-tags="appium mobile ios android automation cross-platform"><div class="tool-name">Appium</div><div class="tool-desc">Cross-platform mobile automation. iOS (XCUITest) + Android (UIAutomator2), Appium Inspector for element finding.</div><div class="tool-tags"><span class="tag tag-purple">Mobile</span><span class="tag tag-gray">Automation</span></div><div class="level-bar"><div class="level-fill" style="width:75%"></div></div></div>
+      <div class="tool-card" data-tags="jenkins ci cd devops pipeline automation groovy"><div class="tool-name">Jenkins</div><div class="tool-desc">CI/CD orchestration. Pipeline as code, parallel stages, test result publishing, Groovy Jenkinsfile scripting.</div><div class="tool-tags"><span class="tag tag-amber">CI/CD</span><span class="tag tag-gray">Pipeline</span></div><div class="level-bar"><div class="level-fill" style="width:85%"></div></div></div>
+      <div class="tool-card" data-tags="github actions ci cd yaml pipeline cloud modern"><div class="tool-name">GitHub Actions</div><div class="tool-desc">Cloud-native CI. YAML workflows, matrix testing, reusable actions, secrets management, marketplace actions.</div><div class="tool-tags"><span class="tag tag-teal">CI/CD</span><span class="tag tag-green">Cloud</span></div><div class="level-bar"><div class="level-fill" style="width:80%"></div></div></div>
+      <div class="tool-card" data-tags="docker containers environment testing devops infrastructure"><div class="tool-name">Docker</div><div class="tool-desc">Containerized test environments. Consistent execution, Dockerfile for test images, docker-compose for services.</div><div class="tool-tags"><span class="tag tag-blue">Infrastructure</span><span class="tag tag-gray">Env</span></div><div class="level-bar"><div class="level-fill" style="width:80%"></div></div></div>
+      <div class="tool-card" data-tags="burp suite security owasp penetration web proxy"><div class="tool-name">Burp Suite</div><div class="tool-desc">Security testing proxy. Intercept, scan, intruder, repeater modules. Community &amp; Pro editions available.</div><div class="tool-tags"><span class="tag tag-coral">Security</span><span class="tag tag-gray">OWASP</span></div><div class="level-bar"><div class="level-fill" style="width:65%"></div></div></div>
+      <div class="tool-card" data-tags="allure reporting test results html beautiful framework"><div class="tool-name">Allure Report</div><div class="tool-desc">Beautiful test reporting. Steps, attachments, categories, trends, integrates with all major frameworks.</div><div class="tool-tags"><span class="tag tag-green">Reporting</span><span class="tag tag-gray">Metrics</span></div><div class="level-bar"><div class="level-fill" style="width:85%"></div></div></div>
+      <div class="tool-card" data-tags="wiremock mock api service virtualization stub"><div class="tool-name">WireMock</div><div class="tool-desc">API mocking &amp; service virtualization. Stubs, proxying, record/playback, fault simulation for testing resilience.</div><div class="tool-tags"><span class="tag tag-amber">API</span><span class="tag tag-purple">Mock</span></div><div class="level-bar"><div class="level-fill" style="width:70%"></div></div></div>
+      <div class="tool-card" data-tags="pact contract testing consumer driven microservices"><div class="tool-name">Pact</div><div class="tool-desc">Consumer-driven contract testing for microservices. Prevent breaking API changes between services automatically.</div><div class="tool-tags"><span class="tag tag-teal">Contract</span><span class="tag tag-blue">API</span></div><div class="level-bar"><div class="level-fill" style="width:65%"></div></div></div>
+      <div class="tool-card" data-tags="testcontainers integration database docker java real"><div class="tool-name">Testcontainers</div><div class="tool-desc">Spin up real databases, queues, and services in Docker for integration tests. Lightweight and disposable.</div><div class="tool-tags"><span class="tag tag-green">Integration</span><span class="tag tag-gray">Docker</span></div><div class="level-bar"><div class="level-fill" style="width:60%"></div></div></div>
+      <div class="tool-card" data-tags="zephyr xray test management jira coverage cycles"><div class="tool-name">Zephyr / Xray</div><div class="tool-desc">Test management in Jira. Test cycles, execution tracking, coverage reports, requirements traceability matrix.</div><div class="tool-tags"><span class="tag tag-blue">TMS</span><span class="tag tag-gray">Jira</span></div><div class="level-bar"><div class="level-fill" style="width:80%"></div></div></div>
+      <div class="tool-card" data-tags="sonarqube code quality static analysis smells coverage"><div class="tool-name">SonarQube</div><div class="tool-desc">Static code analysis. Code smells, security hotspots, coverage gates, quality gate enforcement in CI pipeline.</div><div class="tool-tags"><span class="tag tag-amber">Code Quality</span><span class="tag tag-gray">Static</span></div><div class="level-bar"><div class="level-fill" style="width:70%"></div></div></div>
+      <div class="tool-card" data-tags="gatling performance load scala simulation report"><div class="tool-name">Gatling</div><div class="tool-desc">High-performance load testing tool. Scala DSL, real-time metrics, beautiful HTML reports, CI integration.</div><div class="tool-tags"><span class="tag tag-coral">Performance</span><span class="tag tag-gray">Scala</span></div><div class="level-bar"><div class="level-fill" style="width:60%"></div></div></div>
+      <div class="tool-card" data-tags="insomnia api rest graphql testing rest client"><div class="tool-name">Insomnia</div><div class="tool-desc">REST and GraphQL API client. Clean UI, environment variables, automated testing, plugin ecosystem.</div><div class="tool-tags"><span class="tag tag-purple">API</span><span class="tag tag-gray">GraphQL</span></div><div class="level-bar"><div class="level-fill" style="width:75%"></div></div></div>
+      <div class="tool-card" data-tags="axe accessibility wcag automated scanning a11y"><div class="tool-name">axe-core / axe DevTools</div><div class="tool-desc">Accessibility testing engine. WCAG 2.1/2.2 scanning, zero false positives promise, integrates with Selenium/Playwright.</div><div class="tool-tags"><span class="tag tag-green">Accessibility</span><span class="tag tag-gray">WCAG</span></div><div class="level-bar"><div class="level-fill" style="width:70%"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============================== CHECKLISTS ============================== -->
+  <section class="section" id="checklist">
+    <div class="section-header">
+      <div class="section-icon si-green"><i class="ti ti-checklist"></i></div>
+      <div>
+        <div class="section-title">Interactive Checklists</div>
+        <div class="section-sub">Track your test readiness — progress saves during your session</div>
+      </div>
+    </div>
+    <div style="margin-bottom:1rem">
+      <select id="checklist-select" onchange="loadChecklist(this.value)" aria-label="Select checklist">
+        <option value="release">Release Readiness Checklist</option>
+        <option value="automation">Automation Framework Setup</option>
+        <option value="api">API Testing Coverage</option>
+        <option value="security">Security Testing Basics</option>
+        <option value="senior">Senior QA Self-Assessment</option>
+      </select>
+    </div>
+    <div class="checklist-container">
+      <div class="progress-text" id="progress-text">0 of 0 completed</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div id="checklist-items"></div>
+    </div>
+  </section>
+
+  <!-- ============================== API TESTING ============================== -->
+  <section class="section" id="api">
+    <div class="section-header">
+      <div class="section-icon si-blue"><i class="ti ti-api"></i></div>
+      <div>
+        <div class="section-title">API Testing</div>
+        <div class="section-sub">REST, GraphQL, gRPC, WebSocket, and contract testing</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ti ti-send"></i> REST API Test Coverage</h3>
+        <ul>
+          <li>All HTTP methods: GET, POST, PUT, PATCH, DELETE</li>
+          <li>Status codes: 2xx, 3xx, 4xx, 5xx scenarios</li>
+          <li>Headers: Content-Type, Authorization, CORS</li>
+          <li>Request/response schema validation (JSON Schema)</li>
+          <li>Pagination, filtering, sorting, search</li>
+          <li>Auth flows: OAuth2, JWT, API keys, Basic Auth</li>
+          <li>Rate limiting and throttling behavior</li>
+          <li>Idempotency of PUT/DELETE methods</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-bolt"></i> GraphQL Testing</h3>
+        <ul>
+          <li>Query, Mutation, Subscription types</li>
+          <li>Introspection queries for schema validation</li>
+          <li>Field-level permission testing</li>
+          <li>N+1 query performance issues</li>
+          <li>Error handling (errors array, not HTTP status)</li>
+          <li>Variables and fragments</li>
+          <li>Tools: GraphQL Playground, Insomnia, Postman</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>📋 Postman Pre/Post Scripts Reference</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="quick-ref">
+          <div class="qr-title"><i class="ti ti-code"></i> Common Postman Test Scripts</div>
+          <div class="qr-code">// Status code check
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+// Response time assertion
+pm.test("Under 500ms", () => pm.expect(pm.response.responseTime).to.be.below(500));
+
+// JSON body validation
+const json = pm.response.json();
+pm.test("Has user id", () => pm.expect(json).to.have.property("id"));
+pm.test("Name is string", () => pm.expect(json.name).to.be.a("string"));
+
+// Chain requests — set environment variable
+pm.environment.set("token", json.access_token);
+pm.environment.set("userId", json.id);</div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>🔗 Contract Testing with Pact — Step by Step</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot tl-blue"></div><div class="tl-title">Consumer writes interaction tests</div><div class="tl-desc">Consumer defines expected request/response in test code. Pact library generates a JSON contract file automatically.</div></div>
+          <div class="tl-item"><div class="tl-dot tl-teal"></div><div class="tl-title">Contract published to Pact Broker</div><div class="tl-desc">Contract file pushed to a central Pact Broker. Version-tagged so providers can pull specific consumer versions.</div></div>
+          <div class="tl-item"><div class="tl-dot tl-purple"></div><div class="tl-title">Provider verifies the contract</div><div class="tl-desc">Provider runs its own test suite against the Pact contract. If the real API breaks the contract, CI fails and blocks deployment.</div></div>
+          <div class="tl-item"><div class="tl-dot tl-amber"></div><div class="tl-title">Can-I-Deploy check</div><div class="tl-desc">Pact Broker's "can-i-deploy" CLI confirms compatibility before either side promotes to production. Safe deployment guaranteed.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>🔌 gRPC & WebSocket Testing</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <ul>
+          <li><strong>gRPC tools:</strong> grpcurl (CLI), BloomRPC, Postman (native gRPC support), Evans</li>
+          <li><strong>gRPC test areas:</strong> unary, server-streaming, client-streaming, bidirectional streaming, proto schema validation, error codes</li>
+          <li><strong>WebSocket tools:</strong> Postman WebSocket, wscat (CLI), Playwright websocket interception</li>
+          <li><strong>WebSocket test areas:</strong> connection lifecycle, message ordering, reconnection behavior, heartbeat/ping-pong, large payloads, concurrent connections</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== PERFORMANCE ============================== -->
+  <section class="section" id="perf">
+    <div class="section-header">
+      <div class="section-icon si-coral"><i class="ti ti-gauge"></i></div>
+      <div>
+        <div class="section-title">Performance Testing</div>
+        <div class="section-sub">Load, stress, soak, spike — and what they tell you</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ti ti-chart-line"></i> Test Types Explained</h3>
+        <ul>
+          <li><strong>Load Test</strong> — expected user load, verify SLAs are met</li>
+          <li><strong>Stress Test</strong> — beyond capacity, find the breaking point</li>
+          <li><strong>Spike Test</strong> — sudden traffic surge and recovery behavior</li>
+          <li><strong>Soak / Endurance</strong> — sustained load, detect memory leaks</li>
+          <li><strong>Volume Test</strong> — large data quantities processing</li>
+          <li><strong>Scalability Test</strong> — linear growth behavior validation</li>
+          <li><strong>Baseline Test</strong> — establish performance benchmark</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-target"></i> Key Performance Metrics</h3>
+        <ul>
+          <li><strong>Response Time</strong> — P50, P95, P99 percentiles (not average)</li>
+          <li><strong>Throughput</strong> — requests per second (RPS / TPS)</li>
+          <li><strong>Error Rate</strong> — % failed requests under load</li>
+          <li><strong>TTFB</strong> — time to first byte</li>
+          <li><strong>Apdex Score</strong> — satisfaction index 0–1</li>
+          <li><strong>Concurrent Users</strong> — simultaneous active sessions</li>
+          <li><strong>Resource Utilization</strong> — CPU, memory, DB connections</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>⚡ k6 Load Test Script Template</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="quick-ref">
+          <div class="qr-title"><i class="ti ti-code"></i> k6 with Stages and Thresholds</div>
+          <div class="qr-code">import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  stages: [
+    { duration: '2m', target: 100 }, // ramp up to 100 users
+    { duration: '5m', target: 100 }, // stay at 100
+    { duration: '2m', target: 0 },   // ramp down
+  ],
+  thresholds: {
+    http_req_duration: ['p(95)&lt;500'], // 95% of requests under 500ms
+    http_req_failed:   ['rate&lt;0.01'],  // less than 1% errors
+  },
+};
+
+export default function () {
+  const res = http.get('https://api.example.com/users');
+  check(res, {
+    'status is 200': (r) => r.status === 200,
+    'body has users': (r) => r.json().length > 0,
+  });
+  sleep(1);
+}</div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>📊 JMeter Quick Reference</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <ul>
+          <li><strong>Thread Group</strong> — define users, ramp-up, loop count</li>
+          <li><strong>HTTP Request Sampler</strong> — the actual request being tested</li>
+          <li><strong>CSV Data Set Config</strong> — parameterize with external data</li>
+          <li><strong>Response Assertion</strong> — validate status code and response body</li>
+          <li><strong>Aggregate Report Listener</strong> — throughput, latency, error rate</li>
+          <li><strong>Distributed testing</strong> — jmeter-server on remote nodes, controller orchestrates</li>
+          <li><strong>Non-GUI mode (CI):</strong> <code>jmeter -n -t test.jmx -l results.jtl -e -o report/</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== SECURITY ============================== -->
+  <section class="section" id="security">
+    <div class="section-header">
+      <div class="section-icon si-pink"><i class="ti ti-shield"></i></div>
+      <div>
+        <div class="section-title">Security Testing</div>
+        <div class="section-sub">OWASP Top 10, vulnerability types, and testing approaches</div>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:1.5rem">
+      <h3><i class="ti ti-list-check"></i> OWASP Top 10 — What to Test (2021)</h3>
+      <div class="owasp-grid">
+        <div class="owasp-item"><span class="badge badge-danger">A01</span> Broken Access Control — role escalation, IDOR, path traversal</div>
+        <div class="owasp-item"><span class="badge badge-danger">A02</span> Cryptographic Failures — weak ciphers, plaintext data, HTTP</div>
+        <div class="owasp-item"><span class="badge badge-warning">A03</span> Injection (SQL, NoSQL, LDAP, OS command)</div>
+        <div class="owasp-item"><span class="badge badge-warning">A04</span> Insecure Design — threat modeling, abuse cases</div>
+        <div class="owasp-item"><span class="badge badge-warning">A05</span> Security Misconfiguration — headers, default creds, verbose errors</div>
+        <div class="owasp-item"><span class="badge badge-info">A06</span> Vulnerable Components — CVE monitoring, Snyk/Trivy scans</div>
+        <div class="owasp-item"><span class="badge badge-info">A07</span> Auth &amp; Session Failures — brute force, session fixation</div>
+        <div class="owasp-item"><span class="badge badge-info">A08</span> Software Integrity — unsigned updates, deserialization</div>
+        <div class="owasp-item"><span class="badge badge-success">A09</span> Logging &amp; Monitoring Failures — security event detection</div>
+        <div class="owasp-item"><span class="badge badge-success">A10</span> SSRF — validate URLs, block internal network requests</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ti ti-hammer"></i> Security Testing Tools</h3>
+        <ul>
+          <li><strong>Burp Suite</strong> — web app pentesting proxy</li>
+          <li><strong>OWASP ZAP</strong> — free automated DAST scanner</li>
+          <li><strong>Nikto</strong> — web server vulnerability scanner</li>
+          <li><strong>Nmap</strong> — network / port scanning</li>
+          <li><strong>SQLMap</strong> — automated SQL injection detection</li>
+          <li><strong>Snyk</strong> — dependency vulnerability scanning</li>
+          <li><strong>Trivy</strong> — container / image scanning</li>
+          <li><strong>OWASP Dependency-Check</strong> — SCA (Software Composition Analysis)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-eye"></i> Manual Security Checks</h3>
+        <ul>
+          <li>Sensitive data in URL parameters or server logs</li>
+          <li>Session cookies: Secure, HttpOnly, SameSite flags</li>
+          <li>CORS headers configuration and wildcards</li>
+          <li>Error messages revealing stack traces</li>
+          <li>XSS: try <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> in all input fields</li>
+          <li>IDOR: modify object IDs in requests (1, 2, 3…)</li>
+          <li>Password reset flow: token expiry, reuse, enumeration</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tip-box"><strong>Key mindset:</strong> Security testing is about thinking like an attacker. Ask "what would happen if a malicious user did X?" for every feature you test. You don't need to be a pentester — functional QEs catch the majority of real-world security bugs.</div>
+  </section>
+
+  <!-- ============================== CI/CD ============================== -->
+  <section class="section" id="ci">
+    <div class="section-header">
+      <div class="section-icon si-teal"><i class="ti ti-git-merge"></i></div>
+      <div>
+        <div class="section-title">CI/CD &amp; DevOps Integration</div>
+        <div class="section-sub">Quality gates, pipeline design, and shift-left testing</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3><i class="ti ti-layers"></i> Quality Gate Strategy</h3>
+        <ul>
+          <li><strong>PR / Commit:</strong> unit tests, linting, fast smoke (under 5 min)</li>
+          <li><strong>Merge to main:</strong> full regression, API tests, code coverage gate</li>
+          <li><strong>Staging deploy:</strong> E2E, performance smoke, security scan</li>
+          <li><strong>Pre-prod:</strong> full performance, accessibility, contract tests</li>
+          <li><strong>Production:</strong> synthetic monitoring, canary release analysis</li>
+          <li>Fail-fast: block merge on critical test failures</li>
+          <li>Test coverage minimum threshold enforced in pipeline</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><i class="ti ti-settings"></i> Pipeline Best Practices</h3>
+        <ul>
+          <li>Parallelize test suites — cut execution time 60–80%</li>
+          <li>Cache dependencies between runs (npm ci, maven)</li>
+          <li>Containerize test environments (no snowflake servers)</li>
+          <li>Archive test result artifacts (JUnit XML format)</li>
+          <li>Slack/Teams notifications on failure with test link</li>
+          <li>Environment promotion gates with manual approvals</li>
+          <li>Rollback strategy defined, documented, and tested</li>
+        </ul>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>🔧 GitHub Actions — Playwright Matrix Workflow</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="quick-ref">
+          <div class="qr-title"><i class="ti ti-code"></i> .github/workflows/e2e.yml</div>
+          <div class="qr-code">name: E2E Tests
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.browser }}
+        env:
+          BASE_URL: ${{ secrets.STAGING_URL }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report-${{ matrix.browser }}
+          path: playwright-report/</div>
+        </div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" onclick="toggleAcc(this)"><span>🐳 Docker Compose for Test Environment</span><i class="ti ti-chevron-down arr"></i></button>
+      <div class="acc-body">
+        <div class="quick-ref">
+          <div class="qr-title"><i class="ti ti-code"></i> docker-compose.test.yml</div>
+          <div class="qr-code">version: '3.8'
+services:
+  app:
+    image: myapp:latest
+    ports: ["3000:3000"]
+    environment:
+      DB_URL: postgresql://postgres:5432/testdb
+    depends_on: [db]
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: testdb
+      POSTGRES_PASSWORD: test
+
+  tests:
+    image: playwright:latest
+    depends_on: [app]
+    command: npx playwright test
+    environment:
+      BASE_URL: http://app:3000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== INTERVIEW ============================== -->
+  <section class="section" id="interview">
+    <div class="section-header">
+      <div class="section-icon si-purple"><i class="ti ti-microphone"></i></div>
+      <div>
+        <div class="section-title">Interview Preparation</div>
+        <div class="section-sub">Senior-level QA interview questions with model answers</div>
+      </div>
+    </div>
+    <div class="tip-box">
+      <strong>Senior interview tip:</strong> Interviewers test depth of thought, not just recall. Use the STAR format: Situation → Task → Action → Result. Frame answers with real examples from your 12 years. Click "show model answer" on each question.
+    </div>
+    <div style="margin-top:1rem" id="interview-questions"></div>
+  </section>
+
+  <!-- ============================== ROADMAP ============================== -->
+  <section class="section" id="roadmap">
+    <div class="section-header">
+      <div class="section-icon si-amber"><i class="ti ti-map"></i></div>
+      <div>
+        <div class="section-title">10-Year Career Roadmap</div>
+        <div class="section-sub">Where to grow from senior QA engineer</div>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-header">
+        <div class="phase-num" style="background:var(--blue-50);color:var(--blue-600)">1</div>
+        <div><div class="phase-title">Now → Year 1: Solidify Architecture Thinking</div><div class="phase-period">You're here. Deepen your strategic and technical skills.</div></div>
+      </div>
+      <div class="phase-skills">
+        <span class="tag tag-blue">Test architecture design</span><span class="tag tag-blue">Playwright mastery</span><span class="tag tag-blue">Contract testing (Pact)</span><span class="tag tag-blue">Shift-left champion</span><span class="tag tag-blue">Team mentoring</span><span class="tag tag-blue">Quality metrics ownership</span>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-header">
+        <div class="phase-num" style="background:var(--teal-50);color:var(--teal-600)">2</div>
+        <div><div class="phase-title">Year 1–3: Quality Engineering Leadership</div><div class="phase-period">Lead strategy, not just execution. Drive cross-team quality.</div></div>
+      </div>
+      <div class="phase-skills">
+        <span class="tag tag-teal">QE strategy ownership</span><span class="tag tag-teal">AI-assisted testing</span><span class="tag tag-teal">Observability &amp; monitoring</span><span class="tag tag-teal">Chaos engineering</span><span class="tag tag-teal">DevOps culture advocate</span><span class="tag tag-teal">Visual regression (Percy)</span>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-header">
+        <div class="phase-num" style="background:var(--purple-50);color:var(--purple-600)">3</div>
+        <div><div class="phase-title">Year 3–5: Principal / Staff Quality Engineer</div><div class="phase-period">Drive org-wide quality transformation. Become the quality authority.</div></div>
+      </div>
+      <div class="phase-skills">
+        <span class="tag tag-purple">Quality platform ownership</span><span class="tag tag-purple">Engineering excellence programs</span><span class="tag tag-purple">Cross-team influence</span><span class="tag tag-purple">Hiring &amp; culture building</span><span class="tag tag-purple">Open source contributions</span>
+      </div>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-header">
+        <div class="phase-num" style="background:var(--amber-50);color:var(--amber-600)">4</div>
+        <div><div class="phase-title">Year 5–10: QE Director / VP / CTO Track</div><div class="phase-period">Business-level impact through quality. Shape engineering culture.</div></div>
+      </div>
+      <div class="phase-skills">
+        <span class="tag tag-amber">Quality as business metric</span><span class="tag tag-amber">Budget &amp; vendor ownership</span><span class="tag tag-amber">Engineering org design</span><span class="tag tag-amber">Industry thought leadership</span><span class="tag tag-amber">Conference speaking</span>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:1rem"><strong>Emerging skills to add now (2025+):</strong> LLM/AI testing (prompt injection, model drift, hallucination detection), OpenTelemetry-driven testing, infrastructure testing (Terraform + Terratest), accessibility automation (axe-core), visual regression (Percy, Applitools), and feature flag testing strategies.</div>
+  </section>
+
+  <!-- ============================== CONFIDENCE KIT ============================== -->
+  <section class="section" id="mindset">
+    <div class="section-header">
+      <div class="section-icon si-teal"><i class="ti ti-heart"></i></div>
+      <div>
+        <div class="section-title">Confidence Kit</div>
+        <div class="section-sub">When you feel low — read this section first. Every word of it.</div>
+      </div>
+    </div>
+    <div class="tip-box tip-teal" style="font-size:14px;line-height:1.8">
+      <strong>Remember this:</strong> 12 years of experience means you've seen more production fires, more release panics, more "it works on my machine" moments than most people in the room. Every doubt you feel is your brain protecting you — that's not weakness, that's quality thinking. That scar tissue is hard-earned wisdom.
+    </div>
+    <div class="confidence-meter">
+      <div class="cm-label"><span>Manual Testing &amp; Exploratory</span><span>Expert</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:95%;background:var(--teal-600)"></div></div>
+      <div class="cm-label"><span>Test Design Techniques</span><span>Expert</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:93%;background:var(--teal-600)"></div></div>
+      <div class="cm-label"><span>Defect Analysis &amp; Communication</span><span>Expert</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:95%;background:var(--teal-600)"></div></div>
+      <div class="cm-label"><span>Automation Architecture</span><span>Senior</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:82%;background:var(--blue-600)"></div></div>
+      <div class="cm-label"><span>API &amp; Contract Testing</span><span>Senior</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:78%;background:var(--blue-600)"></div></div>
+      <div class="cm-label"><span>CI/CD Integration</span><span>Senior</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:75%;background:var(--blue-600)"></div></div>
+      <div class="cm-label"><span>Performance Testing</span><span>Proficient</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:68%;background:var(--purple-600)"></div></div>
+      <div class="cm-label"><span>Security Testing</span><span>Proficient</span></div>
+      <div class="cm-bar"><div class="cm-fill" style="width:62%;background:var(--purple-600)"></div></div>
+    </div>
+    <div class="mindset-grid">
+      <div class="mindset-card">
+        <h4><i class="ti ti-bulb" style="color:var(--amber-600)"></i> You know more than you think</h4>
+        <p>Imposter syndrome is most common in the most competent people. The fact that you question yourself is evidence of your high standards — not your inadequacy.</p>
+      </div>
+      <div class="mindset-card">
+        <h4><i class="ti ti-refresh" style="color:var(--blue-600)"></i> Technology changes, thinking doesn't</h4>
+        <p>Tools come and go. Your ability to think critically about risk, coverage, and quality is the timeless skill that 12 years built. A new framework is learnable in weeks.</p>
+      </div>
+      <div class="mindset-card">
+        <h4><i class="ti ti-users" style="color:var(--teal-600)"></i> Your experience protects teams</h4>
+        <p>You've caught bugs that would have cost millions. You've prevented releases that would have broken production. That judgment was earned, not gifted.</p>
+      </div>
+      <div class="mindset-card">
+        <h4><i class="ti ti-rocket" style="color:var(--purple-600)"></i> Pick one new thing, go deep</h4>
+        <p>Don't try to learn everything at once. Pick one new tool or concept this quarter, go deep, and you'll be ahead of 90% of the field by year end.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p><strong>QA Master Handbook</strong> — Built for a 12-year QA veteran. Maintained for the next decade.</p>
+    <p style="margin-top:6px">Open source &amp; free to use. Push to Git, fork, and make it yours.</p>
+  </div>
+
+</div><!-- /wrapper -->
+
+<script>
+  /* ===================== NAVIGATION ===================== */
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ===================== ACCORDION ===================== */
+  function toggleAcc(header) {
+    header.classList.toggle('open');
+    header.nextElementSibling.classList.toggle('open');
+  }
+
+  /* ===================== TOOL SEARCH ===================== */
+  function filterTools(val) {
+    const q = val.toLowerCase();
+    document.querySelectorAll('.tool-card').forEach(card => {
+      const text = (card.dataset.tags + ' ' + card.querySelector('.tool-name').textContent).toLowerCase();
+      card.style.display = text.includes(q) ? '' : 'none';
+    });
+  }
+
+  /* ===================== CHECKLISTS ===================== */
+  const checklists = {
+    release: {
+      items: [
+        "All test cases in scope have been executed",
+        "No open Critical or High severity defects",
+        "Regression suite passed on target environment",
+        "API smoke tests passing in staging",
+        "Performance benchmarks within SLA thresholds",
+        "Security scan completed, no new critical findings",
+        "Test coverage report reviewed and acceptable",
+        "Rollback plan documented and verified",
+        "UAT signed off by stakeholders",
+        "Release notes reviewed for accuracy",
+        "Monitoring & alerting configured for new features",
+        "On-call team briefed on potential risks"
+      ]
+    },
+    automation: {
+      items: [
+        "Framework chosen based on tech stack & team skills",
+        "Page Object Model structure implemented",
+        "Test data management strategy defined",
+        "Configuration via environment variables (no hard-coding)",
+        "Parallel execution configured and working",
+        "CI/CD pipeline integration complete",
+        "Screenshot & video capture on failure enabled",
+        "Allure or HTML reporting configured",
+        "Retry logic for flaky tests implemented (max 2 retries)",
+        "Linting and code style rules enforced",
+        "Stable locator strategy defined (data-testid preferred)",
+        "README and onboarding documentation written"
+      ]
+    },
+    api: {
+      items: [
+        "Happy path for all endpoints covered",
+        "Invalid input and error responses tested",
+        "Authentication scenarios: valid, expired, missing token",
+        "Authorization: role-based access control tested",
+        "Schema validation on all response bodies",
+        "Response time benchmarks asserted",
+        "Pagination, sorting, filtering tested",
+        "Rate limiting behavior verified",
+        "Concurrency and race conditions considered",
+        "Contract tests written for all service boundaries",
+        "API versioning backward compatibility tested"
+      ]
+    },
+    security: {
+      items: [
+        "OWASP Top 10 checklist reviewed for this feature",
+        "SQL injection tested on all user-facing input fields",
+        "XSS (reflected, stored, DOM-based) tested",
+        "Authentication bypass attempts made",
+        "IDOR: object ID manipulation tested",
+        "Session cookies: Secure, HttpOnly, SameSite flags set",
+        "CORS headers correctly configured (no wildcards in prod)",
+        "Sensitive data not exposed in logs, URLs, or error messages",
+        "Dependency scan (Snyk / OWASP Dep-Check) run",
+        "TLS/HTTPS enforced, no HTTP fallback",
+        "Error messages do not reveal internal system details"
+      ]
+    },
+    senior: {
+      items: [
+        "I can write a test strategy from scratch for any project",
+        "I can design an automation framework end-to-end",
+        "I can explain risk-based testing to non-technical stakeholders",
+        "I mentor junior testers regularly and formally",
+        "I contribute to CI/CD pipeline design and quality gates",
+        "I advocate for quality in planning and sprint ceremonies",
+        "I track and report quality metrics monthly to leadership",
+        "I stay current with 2+ testing tools or techniques per year",
+        "I can estimate testing effort accurately with a structured approach",
+        "I have hands-on experience with performance or security testing",
+        "I understand contract testing and microservices testing challenges",
+        "I can articulate the ROI of automation investment to leadership"
+      ]
+    }
+  };
+
+  function loadChecklist(key) {
+    const cl = checklists[key];
+    const container = document.getElementById('checklist-items');
+    container.innerHTML = '';
+    cl.items.forEach((item, i) => {
+      const div = document.createElement('div');
+      div.className = 'checklist-item';
+      div.innerHTML = `
+        <div class="check-box" id="cb-${i}" onclick="toggleCheck(${i}, ${cl.items.length})" role="checkbox" aria-checked="false" tabindex="0"></div>
+        <div class="check-label" id="cl-${i}" onclick="toggleCheck(${i}, ${cl.items.length})">${item}</div>
+      `;
+      container.appendChild(div);
+    });
+    updateProgress(0, cl.items.length);
+  }
+
+  function toggleCheck(i, total) {
+    const box = document.getElementById('cb-' + i);
+    const label = document.getElementById('cl-' + i);
+    const isChecked = box.classList.toggle('checked');
+    label.classList.toggle('checked', isChecked);
+    box.setAttribute('aria-checked', isChecked);
+    const done = document.querySelectorAll('.check-box.checked').length;
+    updateProgress(done, total);
+  }
+
+  function updateProgress(done, total) {
+    document.getElementById('progress-text').textContent = `${done} of ${total} completed`;
+    document.getElementById('progress-fill').style.width = total > 0 ? (done / total * 100) + '%' : '0%';
+  }
+
+  /* ===================== INTERVIEW Q&A ===================== */
+  const interviewQs = [
+    {
+      q: "How do you decide what to automate and what not to?",
+      a: "I apply the automation 'sweet spot' criteria: tests that run frequently (daily or per build), cover stable requirements, are high-risk, or involve large data combinations. I avoid automating exploratory tests, one-time tests, or UIs that change frequently. I also evaluate ROI — if it takes 3 days to automate something that runs once a month and takes 20 minutes manually, the math doesn't work. I also look at maintenance cost: high-maintenance tests reduce the automation asset value over time."
+    },
+    {
+      q: "Walk me through your test strategy for a new feature.",
+      a: "I start with requirements review and risk analysis — identifying what can go wrong and categorizing by likelihood × impact. I write test cases covering the happy path, error paths, boundary conditions, and non-functional aspects (performance, security, accessibility). I define entry and exit criteria. I identify test data needs and environment requirements. I plan for both manual exploratory testing and automation candidates. Finally, I present the strategy to stakeholders for review and buy-in before execution begins."
+    },
+    {
+      q: "How do you handle a situation where developers push back on your bug reports?",
+      a: "First I ensure my reports are airtight — reproducible steps, clear expected vs actual behavior, screenshots and logs. Then I collaborate rather than confront: 'Help me understand if I'm missing context.' If it's a disagreement on severity, I tie it to user impact and business risk rather than personal opinion. If it persists, I escalate through data — showing similar production incidents that matched this pattern builds a compelling, emotion-free case. The goal is always shared understanding, not winning."
+    },
+    {
+      q: "Describe how you'd test a payment processing feature.",
+      a: "Functional: valid cards, invalid cards, expired cards, insufficient funds, 3D Secure flows, refunds, partial refunds. Edge cases: duplicate charges, network timeout mid-transaction, currency conversion rounding. Security: PCI DSS compliance, no card data in logs or URLs, HTTPS only, tokenization in place. Performance: load under peak transaction volume (e.g., Black Friday). Integration: test against payment gateway sandbox (Stripe, Braintree), webhook delivery and retry. UAT: complete business flow from checkout to confirmation email and dashboard update."
+    },
+    {
+      q: "What's your approach to managing a large regression suite that's slowing down CI?",
+      a: "Three-pronged approach: (1) Triage — categorize tests by value/risk, remove duplicates and obsolete tests. (2) Optimize execution — parallelize using Selenium Grid or Playwright workers, run on cloud infrastructure. (3) Restructure — build a tiered test strategy: fast smoke suite (5 min) on every commit, critical regression (30 min) on merge to main, full suite nightly. Only the right tier runs at each pipeline stage. I also track and publish flakiness rate and aggressively fix or quarantine tests above a 2% flake threshold."
+    },
+    {
+      q: "How do you stay current with the rapidly evolving testing landscape?",
+      a: "I follow testing communities (Ministry of Testing, QA Stack Exchange, podcasts), read GitHub release notes and issues for tools I use, and attend 1–2 conferences annually. I maintain a personal 'sandbox' project where I experiment with new frameworks without production pressure. I also dedicate 1–2 hours per week to deliberate learning. My current focus areas are AI-assisted test generation, LLM testing challenges, and OpenTelemetry-driven observability testing. I believe the key is going deep on a few things rather than shallow on everything."
+    },
+    {
+      q: "How do you measure the effectiveness of a QA team?",
+      a: "I track a balanced set of metrics: Defect Detection Efficiency (DDE) — what % of bugs we caught vs. escaped to production; Escaped Defect Rate — production incidents post-release; Time to Detect — how quickly we identify issues after code merge; and Automation ROI — time saved vs. investment. I also track softer signals: developer satisfaction with QA feedback quality, release confidence scores, and mean time to resolution for defects. I avoid vanity metrics like raw test case counts — they incentivize the wrong behavior."
+    },
+    {
+      q: "Tell me about a time you improved a testing process significantly.",
+      a: "At a previous role, our regression suite took 4 hours and was a blocker before every release. I analyzed coverage overlap and found 40% of tests were duplicates or covered already-passing stable features. I restructured into three tiers, introduced parallelization with Selenium Grid, and added a fast smoke suite that ran in 8 minutes. Regression dropped from 4 hours to 45 minutes. Release frequency went from bi-weekly to weekly. I measured the outcome and presented the before/after to leadership — this became the standard approach for the team."
+    }
+  ];
+
+  function loadInterviewQuestions() {
+    const container = document.getElementById('interview-questions');
+    interviewQs.forEach((q, i) => {
+      const div = document.createElement('div');
+      div.className = 'interview-q';
+      div.innerHTML = `
+        <div class="iq-question"><i class="ti ti-help-circle"></i>${q.q}</div>
+        <button class="show-ans" onclick="toggleAnswer(${i})">Show model answer ↓</button>
+        <div class="iq-answer" id="iq-${i}">${q.a}</div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  function toggleAnswer(i) {
+    const ans = document.getElementById('iq-' + i);
+    const btn = ans.previousElementSibling;
+    ans.classList.toggle('show');
+    btn.textContent = ans.classList.contains('show') ? 'Hide answer ↑' : 'Show model answer ↓';
+  }
+
+  /* ===================== INIT ===================== */
+  loadChecklist('release');
+  loadInterviewQuestions();
+</script>
+
+</body>
+</html>
