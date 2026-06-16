@@ -78,7 +78,7 @@ body{font-family:var(--body);background:var(--bg);color:var(--tx);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:500}
 .hd-in{max-width:1180px;margin:0 auto;padding:0 22px;
-  display:flex;align-items:center;gap:18px;height:58px}
+  display:flex;align-items:center;justify-content:space-between;gap:18px;height:58px}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
 .logo-icon{width:30px;height:30px;background:var(--ink);border-radius:3px;
   display:flex;align-items:center;justify-content:center;color:var(--surf);font-size:15px;
@@ -87,16 +87,27 @@ body{font-family:var(--body);background:var(--bg);color:var(--tx);
   color:var(--tx);letter-spacing:-.01em;line-height:1}
 .logo-tag{font-family:var(--mono);font-size:8.5px;color:var(--tx3);
   text-transform:uppercase;letter-spacing:.12em;margin-top:3px}
-.nav{flex:1;overflow-x:auto;display:flex;gap:2px;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nb{padding:6px 11px;border-radius:3px;font-size:12px;font-weight:500;
-  border:none;background:transparent;color:var(--tx2);cursor:pointer;
-  white-space:nowrap;font-family:var(--mono);letter-spacing:-.01em;
-  position:relative;transition:color .14s}
-.nb:hover{color:var(--tx)}
-.nb.on{color:var(--ink);font-weight:600}
-.nb.on::after{content:"";position:absolute;left:11px;right:11px;bottom:1px;
-  height:2px;background:var(--beam)}
+.menu-toggle{display:flex;align-items:center;gap:7px;background:var(--surf);
+  border:1px solid var(--bd2);color:var(--tx);font-family:var(--mono);font-size:12px;
+  font-weight:600;padding:8px 14px;border-radius:6px;cursor:pointer;transition:border-color .15s,background .15s}
+.menu-toggle:hover{border-color:var(--beam);background:var(--s2)}
+.menu-toggle i{font-size:16px}
+.menu-toggle.open i{color:var(--beam)}
+.mega{position:sticky;top:58px;z-index:480;background:var(--surf);
+  border-bottom:1px solid var(--bd);box-shadow:0 10px 30px rgba(0,0,0,.18);
+  animation:megaIn .16s ease}
+@keyframes megaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.mega-in{max-width:1180px;margin:0 auto;padding:20px 22px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px 28px}
+.mega-grp{display:flex;flex-direction:column;gap:1px}
+.mega-h{font-family:var(--mono);font-size:9.5px;font-weight:700;color:var(--beam);
+  text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;padding-bottom:5px;
+  border-bottom:1px solid var(--bd)}
+.mi{text-align:left;background:transparent;border:none;color:var(--tx2);cursor:pointer;
+  font-size:13px;padding:7px 9px;border-radius:5px;transition:background .12s,color .12s}
+.mi:hover{background:var(--s2);color:var(--tx)}
+.mi.on{color:var(--ink);font-weight:600;background:var(--s2)}
+.mi.on::before{content:"▸ ";color:var(--beam)}
 
 /* ── LAYOUT ────────────────────────────────────────────────── */
 .pg{max-width:1180px;margin:0 auto;padding:34px 22px 90px}
@@ -130,6 +141,10 @@ body{font-family:var(--body);background:var(--bg);color:var(--tx);
   gap:0;margin-bottom:28px;max-width:640px;
   border:1px solid rgba(255,255,255,.16);border-radius:5px;overflow:hidden}
 .hstat{padding:16px 18px;border-right:1px solid rgba(255,255,255,.12)}
+.hstat-link{cursor:pointer;border-radius:8px;transition:background .15s ease,transform .15s ease;outline:none}
+.hstat-link:hover,.hstat-link:focus-visible{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+.hstat-go{font-size:11px;opacity:0;transition:opacity .15s ease;vertical-align:-1px;margin-left:2px}
+.hstat-link:hover .hstat-go,.hstat-link:focus-visible .hstat-go{opacity:.8}
 .hstat:last-child{border-right:none}
 .hstat-n{font-family:var(--disp);font-size:30px;font-weight:600;
   color:#fff;margin-bottom:1px;line-height:1}
@@ -138,7 +153,8 @@ body{font-family:var(--body);background:var(--bg);color:var(--tx);
 .hero-tags{position:relative;display:flex;gap:7px;flex-wrap:wrap}
 .htag{font-family:var(--mono);padding:4px 11px;border-radius:3px;font-size:11px;
   font-weight:500;letter-spacing:.02em;background:rgba(255,255,255,.07);
-  color:#c2cdd6;border:1px solid rgba(255,255,255,.16)}
+  color:#c2cdd6;border:1px solid rgba(255,255,255,.16);cursor:pointer;transition:background .15s ease}
+.htag:hover{background:rgba(255,255,255,.16)}
 .ht-b{border-color:#5aa6e6;color:#9cc8ef}
 .ht-t{border-color:#3bb8c2;color:#86dbe2}
 .ht-p{border-color:#b9a7f0;color:#cfc2f7}
@@ -163,6 +179,25 @@ body{font-family:var(--body);background:var(--bg);color:var(--tx);
 .g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:16px}
 
 /* ── CARD ──────────────────────────────────────────────────── */
+.dom-card{background:var(--surf);border:1px solid var(--bd);border-radius:8px;text-align:center;padding:18px 12px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;outline:none}
+.dom-card:hover,.dom-card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 22px rgba(0,0,0,.12);border-color:var(--blue)}
+.dom-ico{width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:19px}
+.dom-go{font-size:10.5px;font-weight:700;margin-top:9px;letter-spacing:.03em;opacity:0;transition:opacity .15s ease}
+.dom-card:hover .dom-go,.dom-card:focus-visible .dom-go{opacity:1}
+.dom-go i{font-size:11px;vertical-align:-1px}
+.stlc-card{display:flex;flex-direction:column}
+.stlc-num{width:40px;height:40px;min-width:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:.02em}
+.stlc-sub-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin:4px 0 6px}
+.stlc-meta{font-size:11px;color:var(--tx2);line-height:1.5;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)}
+.stlc-meta i{color:var(--tx3);font-size:12px;vertical-align:-1px}
+.stlc-jump{margin-top:12px;align-self:flex-start;background:transparent;border:1px solid var(--bd2);color:var(--tx);font-size:11px;font-weight:600;padding:7px 12px;border-radius:6px;cursor:pointer;transition:background .15s ease,border-color .15s ease}
+.stlc-jump:hover{background:var(--s2);border-color:var(--blue)}
+.stlc-jump i{font-size:12px;vertical-align:-1px}
+.lvl-card{display:flex;flex-direction:column}
+.lvl-row{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--bd);font-size:12px}
+.lvl-row:first-of-type{border-top:1px dashed var(--bd2);margin-top:4px}
+.lvl-k{min-width:78px;font-weight:700;color:var(--tx);font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding-top:1px}
+.lvl-v{color:var(--tx2);line-height:1.5;flex:1}
 .card{background:var(--surf);border:1px solid var(--bd);border-radius:5px;
   padding:20px 22px;box-shadow:var(--shadow);position:relative;transition:border-color .15s,transform .15s}
 .card:hover{border-color:var(--bd2)}
@@ -417,7 +452,7 @@ svg text{font-family:var(--body)}
 }
 @media print{
   body{background:#fff}
-  .hd{position:static}.nb{display:none}
+  .hd{position:static}.menu-toggle{display:none}.mega{display:none}
   .sc{display:block!important}.acc-body{display:block!important}.xcard-body{display:block!important}
 }
 </style>
@@ -433,30 +468,52 @@ svg text{font-family:var(--body)}
       <div class="logo-tag">Complete Reference for QE · SDET · Automation</div>
     </div>
   </a>
-  <nav class="nav">
-    <button class="nb on"  onclick="G('home',this)">Home</button>
-    <button class="nb"     onclick="G('req',this)">Requirements</button>
-    <button class="nb"     onclick="G('fund',this)">Fundamentals</button>
-    <button class="nb"     onclick="G('design',this)">Test Design</button>
-    <button class="nb"     onclick="G('manual',this)">Manual &amp; Exploratory</button>
-    <button class="nb"     onclick="G('defects',this)">Defects &amp; Bugs</button>
-    <button class="nb"     onclick="G('sdet',this)">Automation / SDET</button>
-    <button class="nb"     onclick="G('api',this)">API Testing</button>
-    <button class="nb"     onclick="G('data',this)">Data &amp; SQL</button>
-    <button class="nb"     onclick="G('perf',this)">Performance</button>
-    <button class="nb"     onclick="G('sec',this)">Security</button>
-    <button class="nb"     onclick="G('ai',this)">AI Testing</button>
-    <button class="nb"     onclick="G('reporting',this)">Reporting</button>
-    <button class="nb"     onclick="G('tools',this)">Tools</button>
-    <button class="nb"     onclick="G('cicd',this)">CI/CD</button>
-    <button class="nb"     onclick="G('comm',this)">Communication</button>
-    <button class="nb"     onclick="G('lead',this)">Leadership</button>
-    <button class="nb"     onclick="G('grow',this)">Growth</button>
-    <button class="nb"     onclick="G('chk',this)">Checklists</button>
-    <button class="nb"     onclick="G('int',this)">Interview Prep</button>
-    <button class="nb"     onclick="G('road',this)">Roadmap</button>
-    <button class="nb"     onclick="G('conf',this)">Confidence</button>
-  </nav>
+  <button class="menu-toggle" id="menuBtn" onclick="toggleMenu()" aria-expanded="false" aria-controls="megaMenu">
+    <i class="ti ti-menu-2"></i><span>Menu</span>
+  </button>
+</div>
+<div class="mega" id="megaMenu" hidden>
+  <div class="mega-in">
+    <div class="mega-grp">
+      <div class="mega-h">Start Here</div>
+      <button class="mi on" onclick="G('home',this)">Home</button>
+      <button class="mi" onclick="G('stlc',this)">Testing Life Cycle</button>
+      <button class="mi" onclick="G('fund',this)">Fundamentals</button>
+    </div>
+    <div class="mega-grp">
+      <div class="mega-h">Functional</div>
+      <button class="mi" onclick="G('manual',this)">Manual &amp; Exploratory</button>
+      <button class="mi" onclick="G('defects',this)">Defects &amp; Bugs</button>
+      <button class="mi" onclick="G('reporting',this)">Reporting</button>
+    </div>
+    <div class="mega-grp">
+      <div class="mega-h">Technical</div>
+      <button class="mi" onclick="G('sdet',this)">Automation / SDET</button>
+      <button class="mi" onclick="G('api',this)">API Testing</button>
+      <button class="mi" onclick="G('data',this)">Data &amp; SQL</button>
+      <button class="mi" onclick="G('cicd',this)">CI/CD</button>
+    </div>
+    <div class="mega-grp">
+      <div class="mega-h">Non-Functional</div>
+      <button class="mi" onclick="G('perf',this)">Performance</button>
+      <button class="mi" onclick="G('sec',this)">Security</button>
+      <button class="mi" onclick="G('ai',this)">AI Testing</button>
+    </div>
+    <div class="mega-grp">
+      <div class="mega-h">Resources</div>
+      <button class="mi" onclick="G('tools',this)">Tools</button>
+      <button class="mi" onclick="G('chk',this)">Checklists</button>
+      <button class="mi" onclick="G('int',this)">Interview Prep</button>
+    </div>
+    <div class="mega-grp">
+      <div class="mega-h">Career &amp; Growth</div>
+      <button class="mi" onclick="G('comm',this)">Communication</button>
+      <button class="mi" onclick="G('lead',this)">Leadership</button>
+      <button class="mi" onclick="G('grow',this)">Growth</button>
+      <button class="mi" onclick="G('road',this)">Roadmap</button>
+      <button class="mi" onclick="G('conf',this)">Confidence</button>
+    </div>
+  </div>
 </div>
 </header>
 <main class="pg">
@@ -467,125 +524,104 @@ svg text{font-family:var(--body)}
   <h1>The Quality Engineering <em>Encyclopedia</em></h1>
   <p class="hero-sub">One reference for the whole craft — from reading a requirement to writing the summary report. Test design, defect management, automation, APIs, data, performance, security, and the career path from zero to lead. Built for every level.</p>
   <div class="hero-grid">
-    <div class="hstat"><div class="hstat-n">22</div><div class="hstat-l">Sections</div></div>
-    <div class="hstat"><div class="hstat-n">60+</div><div class="hstat-l">Tools</div></div>
-    <div class="hstat"><div class="hstat-n">12</div><div class="hstat-l">Checklists</div></div>
-    <div class="hstat"><div class="hstat-n">100+</div><div class="hstat-l">Concepts</div></div>
+    <div class="hstat hstat-link" onclick="G('tools')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('tools')}"><div class="hstat-n">29</div><div class="hstat-l">Tools <i class="ti ti-arrow-right hstat-go"></i></div></div>
+    <div class="hstat hstat-link" onclick="G('chk')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('chk')}"><div class="hstat-n">12</div><div class="hstat-l">Checklists <i class="ti ti-arrow-right hstat-go"></i></div></div>
+    <div class="hstat hstat-link" onclick="G('int')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('int')}"><div class="hstat-n">10</div><div class="hstat-l">Interview Q&amp;As <i class="ti ti-arrow-right hstat-go"></i></div></div>
   </div>
   <div class="hero-tags">
-    <span class="htag ht-b">Beginner</span>
-    <span class="htag ht-t">Intermediate</span>
-    <span class="htag ht-p">Advanced</span>
-    <span class="htag ht-a">Expert</span>
+    <span class="htag ht-b" onclick="G('road')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){G('road')}">Beginner</span>
+    <span class="htag ht-t" onclick="G('road')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){G('road')}">Intermediate</span>
+    <span class="htag ht-p" onclick="G('road')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){G('road')}">Advanced</span>
+    <span class="htag ht-a" onclick="G('road')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'){G('road')}">Expert</span>
   </div>
 </div>
 
-<!-- Domain map -->
+<!-- Lifecycle diagram -->
 <div class="chart-box">
-<div class="chart-title">Quality Engineering — Full Lifecycle Coverage</div>
-<svg viewBox="0 0 880 260" style="width:100%;max-height:260px">
-<defs>
-  <marker id="ar" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-    <path d="M0,0 L0,6 L6,3 z" fill="#8b95a0"/>
-  </marker>
-</defs>
-<!-- Timeline bar -->
-<rect x="20" y="115" width="840" height="3" rx="1" fill="#e4e0d4"/>
-<!-- Phases -->
-<rect x="20"  y="90" width="100" height="42" rx="6" fill="#e4eef9" stroke="#1d5e9e" stroke-width="1.5"/>
-<text x="70"  y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Requirements</text>
-<text x="70"  y="122" text-anchor="middle" font-size="10" fill="#0e3a66">Analysis</text>
-
-<rect x="140" y="90" width="100" height="42" rx="6" fill="#e4eef9" stroke="#1d5e9e" stroke-width="1.5"/>
-<text x="190" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Test</text>
-<text x="190" y="122" text-anchor="middle" font-size="10" fill="#0e3a66">Planning</text>
-
-<rect x="260" y="90" width="100" height="42" rx="6" fill="#dcf0f1" stroke="#0e7c86" stroke-width="1.5"/>
-<text x="310" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#064b52">Test</text>
-<text x="310" y="122" text-anchor="middle" font-size="10" fill="#064b52">Design</text>
-
-<rect x="380" y="90" width="100" height="42" rx="6" fill="#dcf0f1" stroke="#0e7c86" stroke-width="1.5"/>
-<text x="430" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#064b52">Test</text>
-<text x="430" y="122" text-anchor="middle" font-size="10" fill="#064b52">Execution</text>
-
-<rect x="500" y="90" width="100" height="42" rx="6" fill="#e7e6e1" stroke="#14202e" stroke-width="1.5"/>
-<text x="550" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#14202e">Defect</text>
-<text x="550" y="122" text-anchor="middle" font-size="10" fill="#14202e">Management</text>
-
-<rect x="620" y="90" width="100" height="42" rx="6" fill="#e7e6e1" stroke="#14202e" stroke-width="1.5"/>
-<text x="670" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#14202e">Reporting</text>
-<text x="670" y="122" text-anchor="middle" font-size="10" fill="#14202e">Metrics</text>
-
-<rect x="740" y="90" width="120" height="42" rx="6" fill="#fbf0dc" stroke="#b06a00" stroke-width="1.5"/>
-<text x="800" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#6e4100">Continuous</text>
-<text x="800" y="122" text-anchor="middle" font-size="10" fill="#6e4100">Improvement</text>
-
-<!-- Arrows between phases -->
-<line x1="120" y1="111" x2="139" y2="111" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#ar)"/>
-<line x1="240" y1="111" x2="259" y2="111" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#ar)"/>
-<line x1="360" y1="111" x2="379" y2="111" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#ar)"/>
-<line x1="480" y1="111" x2="499" y2="111" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#ar)"/>
-<line x1="600" y1="111" x2="619" y2="111" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#ar)"/>
-<line x1="720" y1="111" x2="739" y2="111" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#ar)"/>
-
-<!-- Bottom row: disciplines -->
-<text x="70"  y="185" text-anchor="middle" font-size="10" fill="#1d5e9e" font-weight="600">Functional QA</text>
-<text x="310" y="185" text-anchor="middle" font-size="10" fill="#0e7c86" font-weight="600">Manual / Exploratory</text>
-<text x="430" y="185" text-anchor="middle" font-size="10" fill="#14202e" font-weight="600">SDET / Automation</text>
-<text x="550" y="185" text-anchor="middle" font-size="10" fill="#b06a00" font-weight="600">Performance</text>
-<text x="670" y="185" text-anchor="middle" font-size="10" fill="#c0392b" font-weight="600">Security</text>
-<text x="800" y="185" text-anchor="middle" font-size="10" fill="#1f7a52" font-weight="600">Data / SQL</text>
-
-<!-- Horizontal dashed line connecting disciplines -->
-<line x1="20" y1="175" x2="860" y2="175" stroke="#e4e0d4" stroke-width="1" stroke-dasharray="4,3"/>
-
-<!-- Top: Testing Pyramid label -->
-<text x="440" y="40" text-anchor="middle" font-size="11" fill="#8b95a0">Testing Pyramid: Unit (70%) → Integration (20%) → E2E (10%)</text>
-<text x="440" y="58" text-anchor="middle" font-size="11" fill="#8b95a0">Shift-Left (test earlier) ←————————— Shift-Right (test in production)</text>
-
-<!-- Top coverage indicator -->
-<rect x="160" y="65" width="520" height="16" rx="3" fill="none" stroke="#e4e0d4" stroke-width="1"/>
-<rect x="160" y="65" width="416" height="16" rx="3" fill="#e4eef9"/>
-<text x="440" y="77" text-anchor="middle" font-size="9" fill="#1d5e9e">80% Shift-Left Coverage Target</text>
-
-<!-- Bottom: CI/CD pipeline label -->
-<text x="440" y="235" text-anchor="middle" font-size="11" fill="#8b95a0">
-  CI/CD Pipeline: Commit → Build → Test → Stage → Deploy → Monitor
-</text>
+<div class="chart-title">The Testing Life Cycle — Requirements to Closure</div>
+<svg viewBox="0 0 880 96" style="width:100%;max-height:110px" role="img" aria-label="Seven STLC phases from Requirements to Closure">
+<defs><marker id="hmar" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="var(--tx3)"/></marker></defs>
+<rect x="10" y="28" width="113" height="48" rx="8" fill="var(--info)" fill-opacity="0.14" stroke="var(--info)" stroke-width="1.5"/><circle cx="26" cy="45" r="9.5" fill="var(--info)"/><text x="26" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">1</text><text x="73" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--info)">Requirements</text><rect x="131" y="28" width="113" height="48" rx="8" fill="var(--info)" fill-opacity="0.14" stroke="var(--info)" stroke-width="1.5"/><circle cx="147" cy="45" r="9.5" fill="var(--info)"/><text x="147" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">2</text><text x="194" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--info)">Planning</text><rect x="252" y="28" width="113" height="48" rx="8" fill="var(--beam)" fill-opacity="0.14" stroke="var(--beam)" stroke-width="1.5"/><circle cx="268" cy="45" r="9.5" fill="var(--beam)"/><text x="268" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">3</text><text x="315" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--beam)">Design</text><rect x="373" y="28" width="113" height="48" rx="8" fill="var(--beam)" fill-opacity="0.14" stroke="var(--beam)" stroke-width="1.5"/><circle cx="389" cy="45" r="9.5" fill="var(--beam)"/><text x="389" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">4</text><text x="436" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--beam)">Execution</text><rect x="495" y="28" width="113" height="48" rx="8" fill="var(--fail)" fill-opacity="0.14" stroke="var(--fail)" stroke-width="1.5"/><circle cx="511" cy="45" r="9.5" fill="var(--fail)"/><text x="511" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">5</text><text x="557" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--fail)">Defects</text><rect x="616" y="28" width="113" height="48" rx="8" fill="var(--pend)" fill-opacity="0.14" stroke="var(--pend)" stroke-width="1.5"/><circle cx="632" cy="45" r="9.5" fill="var(--pend)"/><text x="632" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">6</text><text x="678" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--pend)">Reporting</text><rect x="737" y="28" width="113" height="48" rx="8" fill="var(--pass)" fill-opacity="0.14" stroke="var(--pass)" stroke-width="1.5"/><circle cx="753" cy="45" r="9.5" fill="var(--pass)"/><text x="753" y="49" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">7</text><text x="799" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--pass)">Closure</text><line x1="123" y1="52" x2="131" y2="52" stroke="var(--tx3)" stroke-width="1.4" marker-end="url(#hmar)"/><line x1="244" y1="52" x2="252" y2="52" stroke="var(--tx3)" stroke-width="1.4" marker-end="url(#hmar)"/><line x1="365" y1="52" x2="373" y2="52" stroke="var(--tx3)" stroke-width="1.4" marker-end="url(#hmar)"/><line x1="487" y1="52" x2="495" y2="52" stroke="var(--tx3)" stroke-width="1.4" marker-end="url(#hmar)"/><line x1="608" y1="52" x2="616" y2="52" stroke="var(--tx3)" stroke-width="1.4" marker-end="url(#hmar)"/><line x1="729" y1="52" x2="737" y2="52" stroke="var(--tx3)" stroke-width="1.4" marker-end="url(#hmar)"/>
+<text x="440" y="90" text-anchor="middle" font-size="9" fill="var(--tx3)" font-style="italic">Each phase has its own entry criteria, activities and deliverables — open the Testing Life Cycle section for detail</text>
 </svg>
 </div>
 
-<!-- 6 pillars -->
+<!-- Two foundational models side by side -->
+<div class="g2">
+<div class="chart-box">
+<div class="chart-title">The Testing Pyramid — Where to Invest Effort</div>
+<svg viewBox="0 0 440 230" style="width:100%;max-height:240px" role="img" aria-label="Testing pyramid: unit 70 percent, integration 20 percent, end to end 10 percent">
+<polygon points="220,20 290,90 150,90" fill="var(--fail)" fill-opacity="0.16" stroke="var(--fail)" stroke-width="1.5"/>
+<text x="220" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="var(--fail)">E2E</text>
+<text x="220" y="76" text-anchor="middle" font-size="9" fill="var(--tx2)">10% · slow, broad</text>
+<polygon points="150,92 290,92 330,162 110,162" fill="var(--pend)" fill-opacity="0.16" stroke="var(--pend)" stroke-width="1.5"/>
+<text x="220" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--pend)">Integration</text>
+<text x="220" y="138" text-anchor="middle" font-size="9" fill="var(--tx2)">20% · services, APIs, data</text>
+<polygon points="110,164 330,164 372,210 68,210" fill="var(--pass)" fill-opacity="0.16" stroke="var(--pass)" stroke-width="1.5"/>
+<text x="220" y="190" text-anchor="middle" font-size="11" font-weight="700" fill="var(--pass)">Unit</text>
+<text x="220" y="204" text-anchor="middle" font-size="9" fill="var(--tx2)">70% · fast, cheap, many</text>
+</svg>
+</div>
+<div class="chart-box">
+<div class="chart-title">Shift-Left &amp; Shift-Right — Test Early, Test in Production</div>
+<svg viewBox="0 0 440 150" style="width:100%;max-height:170px" role="img" aria-label="Shift left and shift right across the delivery pipeline">
+<line x1="30" y1="75" x2="410" y2="75" stroke="var(--bd)" stroke-width="2"/>
+<g font-size="9" fill="var(--tx2)" text-anchor="middle">
+<circle cx="60" cy="75" r="5" fill="var(--info)"/><text x="60" y="98">Requirements</text>
+<circle cx="145" cy="75" r="5" fill="var(--info)"/><text x="145" y="98">Design</text>
+<circle cx="220" cy="75" r="5" fill="var(--beam)"/><text x="220" y="98">Build</text>
+<circle cx="300" cy="75" r="5" fill="var(--pend)"/><text x="300" y="98">Deploy</text>
+<circle cx="385" cy="75" r="5" fill="var(--pass)"/><text x="385" y="98">Production</text>
+</g>
+<path d="M150,50 L55,50" stroke="var(--info)" stroke-width="1.6" marker-end="url(#sl)"/>
+<text x="150" y="44" text-anchor="end" font-size="9.5" font-weight="600" fill="var(--info)">Shift-Left: test earlier</text>
+<path d="M300,110 L390,110" stroke="var(--pass)" stroke-width="1.6" marker-end="url(#sr)"/>
+<text x="300" y="124" text-anchor="start" font-size="9.5" font-weight="600" fill="var(--pass)">Shift-Right: monitor live</text>
+<defs>
+<marker id="sl" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M7,0 L7,7 L0,3.5 z" fill="var(--info)"/></marker>
+<marker id="sr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="var(--pass)"/></marker>
+</defs>
+</svg>
+</div>
+</div>
+
+<!-- 6 domain modules (clickable) -->
 <div class="g4" style="margin-bottom:22px">
-  <div class="card" style="text-align:center;padding:16px 12px">
-    <div style="width:38px;height:38px;border-radius:8px;background:var(--bl);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;color:var(--blue)"><i class="ti ti-user-check"></i></div>
+  <div class="dom-card" tabindex="0" role="button" onclick="G('fund')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('fund')}">
+    <div class="dom-ico" style="background:var(--bl);color:var(--blue)"><i class="ti ti-user-check"></i></div>
     <div style="font-size:12px;font-weight:700;margin-bottom:4px">Functional QA</div>
-    <div style="font-size:11px;color:var(--tx2)">Manual, exploratory, UAT, requirements</div>
+    <div style="font-size:11px;color:var(--tx2);line-height:1.4">Manual, exploratory, UAT, requirements</div>
+    <div class="dom-go" style="color:var(--blue)">Explore <i class="ti ti-arrow-right"></i></div>
   </div>
-  <div class="card" style="text-align:center;padding:16px 12px">
-    <div style="width:38px;height:38px;border-radius:8px;background:var(--pl);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;color:var(--purp)"><i class="ti ti-robot"></i></div>
+  <div class="dom-card" tabindex="0" role="button" onclick="G('sdet')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('sdet')}">
+    <div class="dom-ico" style="background:var(--pl);color:var(--purp)"><i class="ti ti-robot"></i></div>
     <div style="font-size:12px;font-weight:700;margin-bottom:4px">SDET</div>
-    <div style="font-size:11px;color:var(--tx2)">Frameworks, CI integration, code-first</div>
+    <div style="font-size:11px;color:var(--tx2);line-height:1.4">Frameworks, CI integration, code-first</div>
+    <div class="dom-go" style="color:var(--purp)">Explore <i class="ti ti-arrow-right"></i></div>
   </div>
-  <div class="card" style="text-align:center;padding:16px 12px">
-    <div style="width:38px;height:38px;border-radius:8px;background:var(--al);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;color:var(--ambr)"><i class="ti ti-database"></i></div>
+  <div class="dom-card" tabindex="0" role="button" onclick="G('data')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('data')}">
+    <div class="dom-ico" style="background:var(--al);color:var(--ambr)"><i class="ti ti-database"></i></div>
     <div style="font-size:12px;font-weight:700;margin-bottom:4px">Data Tester</div>
-    <div style="font-size:11px;color:var(--tx2)">ETL, SQL, pipelines, data quality</div>
+    <div style="font-size:11px;color:var(--tx2);line-height:1.4">ETL, SQL, pipelines, data quality</div>
+    <div class="dom-go" style="color:var(--ambr)">Explore <i class="ti ti-arrow-right"></i></div>
   </div>
-  <div class="card" style="text-align:center;padding:16px 12px">
-    <div style="width:38px;height:38px;border-radius:8px;background:var(--cl);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;color:var(--cor)"><i class="ti ti-gauge"></i></div>
+  <div class="dom-card" tabindex="0" role="button" onclick="G('perf')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('perf')}">
+    <div class="dom-ico" style="background:var(--cl);color:var(--cor)"><i class="ti ti-gauge"></i></div>
     <div style="font-size:12px;font-weight:700;margin-bottom:4px">Performance</div>
-    <div style="font-size:11px;color:var(--tx2)">Load, stress, soak, metrics</div>
+    <div style="font-size:11px;color:var(--tx2);line-height:1.4">Load, stress, soak, metrics</div>
+    <div class="dom-go" style="color:var(--cor)">Explore <i class="ti ti-arrow-right"></i></div>
   </div>
-  <div class="card" style="text-align:center;padding:16px 12px">
-    <div style="width:38px;height:38px;border-radius:8px;background:var(--rl);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;color:var(--red)"><i class="ti ti-shield"></i></div>
+  <div class="dom-card" tabindex="0" role="button" onclick="G('sec')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('sec')}">
+    <div class="dom-ico" style="background:var(--rl);color:var(--red)"><i class="ti ti-shield"></i></div>
     <div style="font-size:12px;font-weight:700;margin-bottom:4px">Security QA</div>
-    <div style="font-size:11px;color:var(--tx2)">OWASP, DAST, SAST, headers</div>
+    <div style="font-size:11px;color:var(--tx2);line-height:1.4">OWASP, DAST, SAST, headers</div>
+    <div class="dom-go" style="color:var(--red)">Explore <i class="ti ti-arrow-right"></i></div>
   </div>
-  <div class="card" style="text-align:center;padding:16px 12px">
-    <div style="width:38px;height:38px;border-radius:8px;background:var(--gl);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;color:var(--grn)"><i class="ti ti-brain"></i></div>
+  <div class="dom-card" tabindex="0" role="button" onclick="G('ai')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();G('ai')}">
+    <div class="dom-ico" style="background:var(--gl);color:var(--grn)"><i class="ti ti-brain"></i></div>
     <div style="font-size:12px;font-weight:700;margin-bottom:4px">AI Testing</div>
-    <div style="font-size:11px;color:var(--tx2)">LLM evaluation, AI-assisted QA</div>
+    <div style="font-size:11px;color:var(--tx2);line-height:1.4">LLM evaluation, AI-assisted QA</div>
+    <div class="dom-go" style="color:var(--grn)">Explore <i class="ti ti-arrow-right"></i></div>
   </div>
 </div>
 
@@ -594,8 +630,103 @@ svg text{font-family:var(--body)}
 </div>
 </section>
 <!-- ═══════════════════════════════════════════ REQUIREMENTS ═══ -->
+
+<!-- ═══════════════════════════════════════════ STLC ═══ -->
+<section class="sc" id="stlc">
+<div class="sh"><div class="sh-lbl lb-b">Foundation · The Big Picture</div>
+<h2>Software Testing Life Cycle (STLC)</h2>
+<p>The STLC is the structured sequence of phases a testing effort moves through — from understanding requirements to closing out the release. Every phase has clear entry criteria, activities, deliverables, and exit criteria. Knowing where you are in this cycle is what separates organised quality engineering from ad-hoc bug hunting.</p></div>
+
+<div class="callout cl-b"><strong>STLC is not SDLC.</strong> The SDLC builds the software; the STLC validates it. They run in parallel — testing activities begin during requirements, long before any code exists. The earlier testing starts, the cheaper defects are to fix (1x at requirements vs 100x+ in production).</div>
+
+<div class="chart-box"><div class="chart-title">Software Testing Life Cycle (STLC) — 7 Phases</div>
+<svg viewBox="0 0 870 130" style="width:100%;max-height:150px">
+<defs><marker id="stlcar" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#8b95a0"/></marker></defs>
+<rect x="60" y="40" width="100" height="56" rx="9" fill="#5aa6e6" opacity="0.16" stroke="#5aa6e6" stroke-width="1.5"/><circle cx="78" cy="62" r="11" fill="#5aa6e6"/><text x="78" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">1</text><text x="118" y="66" text-anchor="middle" font-size="9.5" fill="#5aa6e6" font-weight="700">Requirements</text><line x1="160" y1="68" x2="175" y2="68" stroke="#8b95a0" stroke-width="1.6" marker-end="url(#stlcar)"/><rect x="175" y="40" width="100" height="56" rx="9" fill="#9b8cff" opacity="0.16" stroke="#9b8cff" stroke-width="1.5"/><circle cx="193" cy="62" r="11" fill="#9b8cff"/><text x="193" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">2</text><text x="233" y="61" text-anchor="middle" font-size="9" fill="#9b8cff" font-weight="700">Test</text><text x="233" y="73" text-anchor="middle" font-size="9" fill="#9b8cff" font-weight="700">Planning</text><line x1="275" y1="68" x2="290" y2="68" stroke="#8b95a0" stroke-width="1.6" marker-end="url(#stlcar)"/><rect x="290" y="40" width="100" height="56" rx="9" fill="#e0a341" opacity="0.16" stroke="#e0a341" stroke-width="1.5"/><circle cx="308" cy="62" r="11" fill="#e0a341"/><text x="308" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">3</text><text x="348" y="61" text-anchor="middle" font-size="9" fill="#e0a341" font-weight="700">Test</text><text x="348" y="73" text-anchor="middle" font-size="9" fill="#e0a341" font-weight="700">Design</text><line x1="390" y1="68" x2="405" y2="68" stroke="#8b95a0" stroke-width="1.6" marker-end="url(#stlcar)"/><rect x="405" y="40" width="100" height="56" rx="9" fill="#e8736a" opacity="0.16" stroke="#e8736a" stroke-width="1.5"/><circle cx="423" cy="62" r="11" fill="#e8736a"/><text x="423" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">4</text><text x="463" y="66" text-anchor="middle" font-size="9.5" fill="#e8736a" font-weight="700">Environment</text><line x1="505" y1="68" x2="520" y2="68" stroke="#8b95a0" stroke-width="1.6" marker-end="url(#stlcar)"/><rect x="520" y="40" width="100" height="56" rx="9" fill="#41b380" opacity="0.16" stroke="#41b380" stroke-width="1.5"/><circle cx="538" cy="62" r="11" fill="#41b380"/><text x="538" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">5</text><text x="578" y="66" text-anchor="middle" font-size="9.5" fill="#41b380" font-weight="700">Execution</text><line x1="620" y1="68" x2="635" y2="68" stroke="#8b95a0" stroke-width="1.6" marker-end="url(#stlcar)"/><rect x="635" y="40" width="100" height="56" rx="9" fill="#e8736a" opacity="0.16" stroke="#e8736a" stroke-width="1.5"/><circle cx="653" cy="62" r="11" fill="#e8736a"/><text x="653" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">6</text><text x="693" y="61" text-anchor="middle" font-size="9" fill="#e8736a" font-weight="700">Defects</text><text x="693" y="73" text-anchor="middle" font-size="9" fill="#e8736a" font-weight="700">& Bugs</text><line x1="735" y1="68" x2="750" y2="68" stroke="#8b95a0" stroke-width="1.6" marker-end="url(#stlcar)"/><rect x="750" y="40" width="100" height="56" rx="9" fill="#5aa6e6" opacity="0.16" stroke="#5aa6e6" stroke-width="1.5"/><circle cx="768" cy="62" r="11" fill="#5aa6e6"/><text x="768" y="66" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">7</text><text x="808" y="66" text-anchor="middle" font-size="9.5" fill="#5aa6e6" font-weight="700">Closure</text>
+<text x="435" y="118" text-anchor="middle" font-size="9.5" fill="#9fb0bd" font-style="italic">Each phase has defined entry criteria, activities, deliverables, and exit criteria</text>
+</svg></div>
+
+<div class="callout cl-g"><strong>How to read this section:</strong> each card below is one phase. The activities tell you <em>what to do</em>, the entry/exit line tells you <em>when you can start and when you are done</em>, and the deliverables tell you <em>what to hand over</em>. Tap any card to jump to its full chapter.</div>
+
+<div class="g2">
+<div class="card stlc-card">
+<div class="card-hd">
+  <div class="stlc-num" style="background:var(--bl);color:var(--blue)">01</div>
+  <div><div class="card-title">Requirements Analysis</div><div class="card-sub">Understand what to test and confirm it can be tested.</div></div>
+</div>
+<div class="stlc-sub-lbl">Key activities</div>
+<ul><li>Review requirements, user stories, acceptance criteria</li><li>Identify ambiguous, missing, or untestable requirements</li><li>Determine testing scope and types (functional, performance, security)</li><li>Build the Requirement Traceability Matrix (RTM)</li><li>Raise clarifications with BA / PM before development starts</li></ul>
+<div class="stlc-meta"><i class="ti ti-arrows-exchange"></i> <strong>Entry / Exit:</strong> Entry: requirements baselined. Exit: testable requirements signed off, RTM started.</div>
+<div class="stlc-meta"><i class="ti ti-file-export"></i> <strong>Deliverables:</strong> RTM, list of clarification questions, automation feasibility note</div>
+<button class="stlc-jump" onclick="G('req')">Go to Requirements Analysis detail <i class="ti ti-arrow-right"></i></button>
+</div><div class="card stlc-card">
+<div class="card-hd">
+  <div class="stlc-num" style="background:var(--pl);color:var(--purp)">02</div>
+  <div><div class="card-title">Test Planning</div><div class="card-sub">Define strategy, scope, effort, resources, and risk.</div></div>
+</div>
+<div class="stlc-sub-lbl">Key activities</div>
+<ul><li>Define scope: what is in and what is out</li><li>Choose test approach, levels, and environments</li><li>Estimate effort and schedule; assign roles</li><li>Identify risks and mitigation; set entry/exit criteria</li><li>Select tools and define the test data strategy</li></ul>
+<div class="stlc-meta"><i class="ti ti-arrows-exchange"></i> <strong>Entry / Exit:</strong> Entry: requirements understood. Exit: test plan reviewed and approved.</div>
+<div class="stlc-meta"><i class="ti ti-file-export"></i> <strong>Deliverables:</strong> Test Plan, Test Strategy, effort estimate, risk register</div>
+<button class="stlc-jump" onclick="G('fund')">Go to Test Planning detail <i class="ti ti-arrow-right"></i></button>
+</div><div class="card stlc-card">
+<div class="card-hd">
+  <div class="stlc-num" style="background:var(--al);color:var(--ambr)">03</div>
+  <div><div class="card-title">Test Design</div><div class="card-sub">Turn requirements into concrete test cases and data.</div></div>
+</div>
+<div class="stlc-sub-lbl">Key activities</div>
+<ul><li>Write test cases and test scenarios from requirements</li><li>Apply techniques: equivalence, boundary, decision table, state transition</li><li>Prepare and provision test data</li><li>Map each test case back to a requirement in the RTM</li><li>Peer-review test cases for coverage and clarity</li></ul>
+<div class="stlc-meta"><i class="ti ti-arrows-exchange"></i> <strong>Entry / Exit:</strong> Entry: plan approved. Exit: test cases + data reviewed and baselined.</div>
+<div class="stlc-meta"><i class="ti ti-file-export"></i> <strong>Deliverables:</strong> Test cases, test scripts, test data, updated RTM</div>
+<button class="stlc-jump" onclick="G('design')">Go to Test Design detail <i class="ti ti-arrow-right"></i></button>
+</div><div class="card stlc-card">
+<div class="card-hd">
+  <div class="stlc-num" style="background:var(--cl);color:var(--cor)">04</div>
+  <div><div class="card-title">Environment Setup</div><div class="card-sub">Prepare the system, data, and access to run tests.</div></div>
+</div>
+<div class="stlc-sub-lbl">Key activities</div>
+<ul><li>Set up hardware, software, network, and test data</li><li>Configure builds, integrations, and third-party stubs/mocks</li><li>Run smoke tests to confirm the environment is ready</li><li>Verify access, credentials, and monitoring</li><li>This phase often runs in parallel with Test Design</li></ul>
+<div class="stlc-meta"><i class="ti ti-arrows-exchange"></i> <strong>Entry / Exit:</strong> Entry: environment requirements known. Exit: environment verified by smoke test.</div>
+<div class="stlc-meta"><i class="ti ti-file-export"></i> <strong>Deliverables:</strong> Ready test environment, smoke-test results, environment checklist</div>
+<button class="stlc-jump" onclick="G('cicd')">Go to Environment Setup detail <i class="ti ti-arrow-right"></i></button>
+</div><div class="card stlc-card">
+<div class="card-hd">
+  <div class="stlc-num" style="background:var(--gl);color:var(--grn)">05</div>
+  <div><div class="card-title">Test Execution</div><div class="card-sub">Run the tests, compare actual vs expected, log defects.</div></div>
+</div>
+<div class="stlc-sub-lbl">Key activities</div>
+<ul><li>Execute test cases (manual and automated)</li><li>Mark each as Pass / Fail / Blocked / Skipped</li><li>Log defects with clear, reproducible steps</li><li>Re-test fixes and run regression around changes</li><li>Update RTM with execution status for traceability</li></ul>
+<div class="stlc-meta"><i class="ti ti-arrows-exchange"></i> <strong>Entry / Exit:</strong> Entry: environment ready, cases baselined. Exit: planned cases executed, defects logged.</div>
+<div class="stlc-meta"><i class="ti ti-file-export"></i> <strong>Deliverables:</strong> Execution results, defect reports, updated RTM, daily status</div>
+<button class="stlc-jump" onclick="G('manual')">Go to Test Execution detail <i class="ti ti-arrow-right"></i></button>
+</div><div class="card stlc-card">
+<div class="card-hd">
+  <div class="stlc-num" style="background:var(--rl);color:var(--red)">06</div>
+  <div><div class="card-title">Defect & Bug Management</div><div class="card-sub">Track every defect from discovery to verified closure.</div></div>
+</div>
+<div class="stlc-sub-lbl">Key activities</div>
+<ul><li>Report defects: summary, steps, expected vs actual, severity, priority</li><li>Triage and assign; developer fixes and moves to Resolved</li><li>Re-test (verify) the fix; close or reopen</li><li>Track defect metrics: density, leakage, age, reopen rate</li><li>Feed root-cause learnings back into prevention</li></ul>
+<div class="stlc-meta"><i class="ti ti-arrows-exchange"></i> <strong>Entry / Exit:</strong> Lifecycle: New → Assigned → Open → Fixed → Retest → Closed / Reopened.</div>
+<div class="stlc-meta"><i class="ti ti-file-export"></i> <strong>Deliverables:</strong> Defect log, severity/priority matrix, defect-trend report</div>
+<button class="stlc-jump" onclick="G('defects')">Go to Defect detail <i class="ti ti-arrow-right"></i></button>
+</div><div class="card stlc-card">
+<div class="card-hd">
+  <div class="stlc-num" style="background:var(--bl);color:var(--blue)">07</div>
+  <div><div class="card-title">Test Closure</div><div class="card-sub">Evaluate completion, report results, capture lessons.</div></div>
+</div>
+<div class="stlc-sub-lbl">Key activities</div>
+<ul><li>Confirm exit criteria met; assess coverage and open risk</li><li>Produce the Test Summary / Closure Report</li><li>Give an explicit release recommendation: ship / conditional / do not ship</li><li>Archive testware, results, and environment details</li><li>Run a retrospective; record lessons learned</li></ul>
+<div class="stlc-meta"><i class="ti ti-arrows-exchange"></i> <strong>Entry / Exit:</strong> Entry: execution complete. Exit: closure report signed off, release decision made.</div>
+<div class="stlc-meta"><i class="ti ti-file-export"></i> <strong>Deliverables:</strong> Test Summary Report, metrics dashboard, lessons-learned doc</div>
+<button class="stlc-jump" onclick="G('reporting')">Go to Test Closure detail <i class="ti ti-arrow-right"></i></button>
+</div>
+</div>
+
+<div class="callout cl-t"><strong>Agile note:</strong> in Scrum/Kanban these phases don't disappear — they compress and repeat every sprint. Requirements analysis becomes backlog refinement, planning becomes sprint planning, and execution + defect management happen continuously inside the sprint. The discipline stays the same; the cadence gets faster.</div>
+</section>
+
 <section class="sc" id="req">
-<div class="sh"><div class="sh-lbl lb-b">Phase 1</div>
+<div class="sh"><div class="sh-lbl lb-b">STLC Stage · 01</div>
 <h2>Requirements Analysis &amp; Test Basis</h2>
 <p>Quality engineering begins at requirements — not at test execution. The earlier a defect is found, the cheaper it is to fix. Requirement review is your highest-leverage activity.</p></div>
 
@@ -700,29 +831,121 @@ Acceptance Criteria:
 </section>
 <!-- ═══════════════════════════════════════════ FUNDAMENTALS ═══ -->
 <section class="sc" id="fund">
-<div class="sh"><div class="sh-lbl lb-b">Core Knowledge</div>
-<h2>Testing Fundamentals</h2>
-<p>The principles and concepts that every tester must understand, regardless of domain or tool. Master these before specialising.</p></div>
+<div class="sh"><div class="sh-lbl lb-b">Foundation · 02</div>
+<h2>Testing Fundamentals: SDLC, STLC &amp; First Principles</h2>
+<p>Before any tool or technique, this is the bedrock: how software gets built (SDLC), how testing runs as its own disciplined life cycle (STLC), the seven principles that govern all testing, and the core distinctions every engineer must be fluent in.</p></div>
+
+<div class="callout cl-b"><strong>The one idea that ties it all together:</strong> testing is not a phase that happens at the end. It is a parallel life cycle (the STLC) that shadows the development life cycle (the SDLC) from the first requirement to production monitoring. Every section in this reference is one stage of that journey.</div>
+
+<!-- SDLC vs STLC diagram -->
+<div class="chart-box"><div class="chart-title">SDLC and STLC — Two Life Cycles Running in Parallel</div>
+<svg viewBox="0 0 880 300" style="width:100%;max-height:300px">
+<defs>
+  <marker id="fa" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto"><path d="M0,0 L0,7 L7,3.5 z" fill="#8b95a0"/></marker>
+</defs>
+<text x="14" y="22" font-size="12" font-weight="700" fill="#1d5e9e">SDLC — Software Development Life Cycle</text>
+<rect x="14"  y="34" width="150" height="42" rx="5" fill="#e4eef9" stroke="#1d5e9e" stroke-width="1.4"/>
+<text x="89"  y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Requirements</text>
+<text x="89"  y="67" text-anchor="middle" font-size="9" fill="#0e3a66">what to build</text>
+<rect x="190" y="34" width="150" height="42" rx="5" fill="#e4eef9" stroke="#1d5e9e" stroke-width="1.4"/>
+<text x="265" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Design</text>
+<text x="265" y="67" text-anchor="middle" font-size="9" fill="#0e3a66">how to build it</text>
+<rect x="366" y="34" width="150" height="42" rx="5" fill="#e4eef9" stroke="#1d5e9e" stroke-width="1.4"/>
+<text x="441" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Development</text>
+<text x="441" y="67" text-anchor="middle" font-size="9" fill="#0e3a66">write the code</text>
+<rect x="542" y="34" width="150" height="42" rx="5" fill="#e4eef9" stroke="#1d5e9e" stroke-width="1.4"/>
+<text x="617" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Testing</text>
+<text x="617" y="67" text-anchor="middle" font-size="9" fill="#0e3a66">verify &amp; validate</text>
+<rect x="718" y="34" width="148" height="42" rx="5" fill="#e4eef9" stroke="#1d5e9e" stroke-width="1.4"/>
+<text x="792" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Deploy &amp; Maintain</text>
+<text x="792" y="67" text-anchor="middle" font-size="9" fill="#0e3a66">release &amp; monitor</text>
+<line x1="164" y1="55" x2="189" y2="55" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+<line x1="340" y1="55" x2="365" y2="55" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+<line x1="516" y1="55" x2="541" y2="55" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+<line x1="692" y1="55" x2="717" y2="55" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+
+<!-- vertical link arrows -->
+<line x1="89"  y1="76" x2="89"  y2="128" stroke="#0e7c86" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#fa)"/>
+<line x1="265" y1="76" x2="265" y2="128" stroke="#0e7c86" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#fa)"/>
+<line x1="441" y1="76" x2="441" y2="128" stroke="#0e7c86" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#fa)"/>
+<line x1="617" y1="76" x2="617" y2="128" stroke="#0e7c86" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#fa)"/>
+<line x1="792" y1="76" x2="792" y2="128" stroke="#0e7c86" stroke-width="1" stroke-dasharray="3,3" marker-end="url(#fa)"/>
+
+<text x="14" y="148" font-size="12" font-weight="700" fill="#0e7c86">STLC — Software Testing Life Cycle (runs in lock-step)</text>
+<rect x="14"  y="160" width="150" height="48" rx="5" fill="#dcf0f1" stroke="#0e7c86" stroke-width="1.4"/>
+<text x="89"  y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">Requirement</text>
+<text x="89"  y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">Analysis</text>
+<rect x="190" y="160" width="150" height="48" rx="5" fill="#dcf0f1" stroke="#0e7c86" stroke-width="1.4"/>
+<text x="265" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">Test Planning</text>
+<text x="265" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">&amp; Design</text>
+<rect x="366" y="160" width="150" height="48" rx="5" fill="#dcf0f1" stroke="#0e7c86" stroke-width="1.4"/>
+<text x="441" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">Environment</text>
+<text x="441" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">&amp; Data Setup</text>
+<rect x="542" y="160" width="150" height="48" rx="5" fill="#dcf0f1" stroke="#0e7c86" stroke-width="1.4"/>
+<text x="617" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">Test Execution</text>
+<text x="617" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">&amp; Defect Logging</text>
+<rect x="718" y="160" width="148" height="48" rx="5" fill="#dcf0f1" stroke="#0e7c86" stroke-width="1.4"/>
+<text x="792" y="180" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">Closure &amp;</text>
+<text x="792" y="194" text-anchor="middle" font-size="10.5" font-weight="700" fill="#064b52">Summary Report</text>
+<line x1="164" y1="184" x2="189" y2="184" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+<line x1="340" y1="184" x2="365" y2="184" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+<line x1="516" y1="184" x2="541" y2="184" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+<line x1="692" y1="184" x2="717" y2="184" stroke="#8b95a0" stroke-width="1.2" marker-end="url(#fa)"/>
+
+<text x="14" y="240" font-size="10" font-weight="600" fill="#51606e">Each STLC stage has its own ENTRY criteria, ACTIVITIES, and EXIT deliverable:</text>
+<text x="14" y="262" font-size="9.5" fill="#51606e">• Entry — what must be ready before the stage starts (e.g. approved requirements, stable build, seeded data)</text>
+<text x="14" y="278" font-size="9.5" fill="#51606e">• Activities — the work done in the stage (analyse, write cases, set up, execute, report)</text>
+<text x="14" y="294" font-size="9.5" fill="#51606e">• Exit — the signed-off deliverable that lets the next stage begin (RTM, test plan, defect log, summary report)</text>
+</svg></div>
+
+<!-- STLC phases as expandable detail -->
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>The 5 STLC Phases — Entry, Activities, Exit</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body">
+<h4>1 · Requirement Analysis</h4>
+<p><strong>Entry:</strong> Requirements / user stories available. <strong>Activities:</strong> Analyse what is testable, identify test conditions, raise ambiguities with the Three Amigos, start the traceability matrix. <strong>Exit:</strong> Reviewed requirements, list of test conditions, RTM started, automation feasibility noted.</p>
+<h4>2 · Test Planning &amp; Design</h4>
+<p><strong>Entry:</strong> Requirements understood, risks identified. <strong>Activities:</strong> Write the test plan (scope, strategy, resources, schedule, risk), then design test cases using formal techniques (equivalence partitioning, boundary analysis, decision tables). <strong>Exit:</strong> Signed-off test plan, reviewed test cases and test data requirements.</p>
+<h4>3 · Test Environment &amp; Data Setup</h4>
+<p><strong>Entry:</strong> Test plan approved, environment requirements known. <strong>Activities:</strong> Provision the environment, deploy the build, seed and mask test data, run a smoke test to confirm readiness. <strong>Exit:</strong> Stable environment, valid test data, passing smoke test.</p>
+<h4>4 · Test Execution &amp; Defect Logging</h4>
+<p><strong>Entry:</strong> Environment ready, cases reviewed, build deployed. <strong>Activities:</strong> Execute cases (manual + automated), compare actual vs expected, log defects with clear reproduction steps, retest fixes, run regression. <strong>Exit:</strong> All planned cases run, defects logged and triaged, results recorded against the RTM.</p>
+<h4>5 · Test Closure &amp; Summary Report</h4>
+<p><strong>Entry:</strong> Execution complete, exit criteria met. <strong>Activities:</strong> Evaluate exit criteria, produce the test summary report, capture metrics, hold a retrospective, archive test artifacts. <strong>Exit:</strong> Test summary report, lessons learned, sign-off for release.</p>
+<div class="callout cl-t">Notice the symmetry: the STLC stages are exactly the navigation order of this reference — Requirements → Test Design → Manual/Exploratory &amp; Automation execution → Defects → Reporting. Learn the life cycle and you have learned the map.</div>
+</div></div>
+
+<!-- 7 principles -->
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>The 7 Principles of Software Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body">
+<ul>
+<li><strong>1 · Testing shows the presence of defects, not their absence.</strong> Passing tests reduce risk; they never prove the software is bug-free.</li>
+<li><strong>2 · Exhaustive testing is impossible.</strong> You cannot test every input and path. Use risk and priority to decide what to test — this is why test design techniques exist.</li>
+<li><strong>3 · Early testing saves time and money.</strong> Defects found in requirements cost a fraction of those found in production. Start testing activities (reviews) on day one — shift left.</li>
+<li><strong>4 · Defects cluster together.</strong> A small number of modules usually contain most defects. Follow the data and test the risky areas harder.</li>
+<li><strong>5 · Beware the pesticide paradox.</strong> Running the same tests repeatedly stops finding new bugs. Review and renew your test cases regularly.</li>
+<li><strong>6 · Testing is context-dependent.</strong> A banking app and a video game are tested differently. The approach follows the risk and the domain.</li>
+<li><strong>7 · Absence-of-errors is a fallacy.</strong> Software with zero bugs is still a failure if it does not meet user needs. Verification without validation is not enough.</li>
+</ul>
+</div></div>
 
 <div class="g2">
 <div class="card">
-<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-layers"></i></div><div><div class="card-title">Testing Types — Complete Map</div></div></div>
+<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-layers"></i></div><div><div class="card-title">Testing Types — Complete Map</div><div class="card-sub">What to run and when</div></div></div>
 <ul>
-<li><strong>Unit:</strong> Smallest testable unit in isolation. Written by developers. Fast. 70% of the pyramid.</li>
+<li><strong>Unit:</strong> Smallest testable unit in isolation. Written by developers. Fast. ~70% of the pyramid.</li>
 <li><strong>Integration:</strong> How components interact at boundaries — APIs, databases, message queues.</li>
 <li><strong>System:</strong> Full end-to-end test of the complete integrated system against requirements.</li>
 <li><strong>Smoke:</strong> Quick stability check after every build — does the core start and function?</li>
 <li><strong>Sanity:</strong> Targeted check after a specific fix — did this fix work without breaking neighbours?</li>
-<li><strong>Regression:</strong> Verify that new changes have not broken existing functionality. Automate this entirely.</li>
-<li><strong>UAT:</strong> Business users verify the system meets their real-world needs before release.</li>
+<li><strong>Regression:</strong> Verify new changes have not broken existing behaviour. Automate this entirely.</li>
+<li><strong>UAT:</strong> Business users verify the system meets real-world needs before release.</li>
 <li><strong>Exploratory:</strong> Charter-based investigation. Human creativity finds what scripts never see.</li>
 <li><strong>Compatibility:</strong> Cross-browser, cross-OS, cross-device, cross-version.</li>
 <li><strong>Accessibility:</strong> WCAG 2.2 AA — screen readers, keyboard navigation, colour contrast.</li>
-<li><strong>Shadow:</strong> New version runs in parallel with old, outputs compared silently. No user impact.</li>
 </ul>
 </div>
 <div class="card">
-<div class="card-hd"><div class="card-ico ico-a"><i class="ti ti-alert-triangle"></i></div><div><div class="card-title">Risk-Based Testing</div><div class="card-sub">The senior engineer's most important skill</div></div></div>
+<div class="card-hd"><div class="card-ico ico-a"><i class="ti ti-alert-triangle"></i></div><div><div class="card-title">Risk-Based Testing</div><div class="card-sub">A senior engineer's most important skill</div></div></div>
 <ul>
 <li><strong>Formula:</strong> Risk = Probability of failure × Impact of failure. Test highest scores first.</li>
 <li><strong>Step 1 — Identify:</strong> What can go wrong? Authentication, payments, data corruption, integrations.</li>
@@ -738,25 +961,21 @@ Acceptance Criteria:
 <div class="chart-box"><div class="chart-title">Testing Pyramid — The Right Shape and Why</div>
 <svg viewBox="0 0 580 210" style="width:100%;max-height:210px">
 <polygon points="290,12 565,190 15,190" fill="none" stroke="#e4e0d4" stroke-width="1.5"/>
-<!-- Unit -->
 <rect x="60" y="160" width="460" height="30" rx="4" fill="#e3f1e9"/>
-<text x="290" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#1f7a52">Unit Tests — 70% — Milliseconds — Developer-owned</text>
-<!-- Integration -->
+<text x="290" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#1f7a52">Unit Tests — 70% — Milliseconds — Developer-owned</text>
 <line x1="105" y1="130" x2="475" y2="130" stroke="#e4eef9" stroke-width="1"/>
 <rect x="105" y="130" width="370" height="30" rx="4" fill="#e4eef9"/>
-<text x="290" y="149" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Integration / API Tests — 20% — Seconds</text>
-<!-- E2E -->
+<text x="290" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#0e3a66">Integration / API Tests — 20% — Seconds</text>
 <line x1="175" y1="100" x2="405" y2="100" stroke="#e7e6e1" stroke-width="1"/>
 <rect x="175" y="100" width="230" height="30" rx="4" fill="#e7e6e1"/>
-<text x="290" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14202e">E2E / UI — 10% — Minutes</text>
-<!-- Manual -->
+<text x="290" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14202e">E2E / UI — 10% — Minutes</text>
 <rect x="238" y="70" width="104" height="30" rx="4" fill="#fbf0dc"/>
-<text x="290" y="89" text-anchor="middle" font-size="10" font-weight="700" fill="#6e4100">Manual / Exploratory</text>
-<!-- Labels right -->
-<text x="570" y="178" font-size="9" fill="#1f7a52">Fast · Cheap · Many</text>
-<text x="570" y="148" font-size="9" fill="#0e3a66">Medium · Stable</text>
-<text x="570" y="118" font-size="9" fill="#14202e">Slow · Selective</text>
+<text x="290" y="90" text-anchor="middle" font-size="10" font-weight="700" fill="#6e4100">Manual / Exploratory</text>
+<text x="412" y="178" font-size="9" fill="#1f7a52">Fast · Cheap · Many</text>
+<text x="412" y="148" font-size="9" fill="#0e3a66">Medium · Stable</text>
+<text x="412" y="118" font-size="9" fill="#14202e">Slow · Selective</text>
 </svg>
+<div class="callout cl-a" style="margin-top:14px"><strong>Anti-pattern — the ice-cream cone:</strong> when teams invert the pyramid (mostly slow manual and UI tests, few unit tests), suites become slow, flaky, and expensive. Push tests down to the lowest level that can still catch the bug.</div>
 </div>
 
 <div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Verification vs Validation — The Core Distinction</span><i class="ti ti-chevron-down acc-arr"></i></button>
@@ -768,8 +987,8 @@ Acceptance Criteria:
 
 <div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Static vs Dynamic Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
 <div class="acc-body">
-<p><strong>Static testing:</strong> Examines the work product without executing code. Includes: requirement reviews, design reviews, code reviews, static analysis (linting, SonarQube). Finds defects earlier and cheaper than dynamic testing.</p>
-<p><strong>Dynamic testing:</strong> Executes the software and observes behaviour. Includes all forms of test execution — unit, integration, E2E, manual exploration. Finds runtime defects that static analysis cannot detect.</p>
+<p><strong>Static testing:</strong> Examines the work product without executing code. Includes requirement reviews, design reviews, code reviews, and static analysis (linting, SonarQube). Finds defects earlier and cheaper than dynamic testing.</p>
+<p><strong>Dynamic testing:</strong> Executes the software and observes behaviour. Includes all forms of test execution — unit, integration, E2E, manual exploration. Finds runtime defects static analysis cannot detect.</p>
 <h4>Static Analysis Tools</h4>
 <ul>
 <li>SonarQube / SonarCloud — code quality, security hotspots, code smells, technical debt</li>
@@ -784,7 +1003,7 @@ Acceptance Criteria:
 <h4>Entry Criteria (when testing starts)</h4>
 <ul>
 <li>Code is complete and deployed to the test environment</li>
-<li>Unit tests pass with minimum coverage threshold met</li>
+<li>Unit tests pass with the minimum coverage threshold met</li>
 <li>Test environment is stable and seeded with required test data</li>
 <li>Test cases are written, reviewed, and approved</li>
 <li>All required external systems are available or mocked</li>
@@ -793,18 +1012,56 @@ Acceptance Criteria:
 <ul>
 <li>All planned test cases have been executed</li>
 <li>Zero open Critical or High severity defects</li>
-<li>Defect fix rate meets agreed threshold (e.g. 95% of defects fixed)</li>
+<li>Defect fix rate meets the agreed threshold (e.g. 95% of defects fixed)</li>
 <li>All risk areas identified in the test plan have been covered</li>
 <li>Test summary report produced and reviewed with stakeholders</li>
 <li>Regression suite has passed on the target release environment</li>
 </ul>
 </div></div>
+
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>SDLC Models — Where Testing Fits in Each</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body">
+<h4>Waterfall</h4>
+<p>Sequential phases; testing is a distinct stage after development. Simple to manage but defects are found late and are expensive to fix. Suited to fixed, well-understood requirements.</p>
+<h4>V-Model</h4>
+<p>Each development phase has a matching test level designed in parallel: requirements ↔ acceptance tests, design ↔ system tests, detailed design ↔ integration tests, code ↔ unit tests. Testing is planned early even though execution comes later.</p>
+<h4>Agile / Scrum</h4>
+<p>Testing happens every sprint, continuously, alongside development. QE participates in planning, refinement, and the Three Amigos. Definition of Done includes tested. This is where most modern QE work lives.</p>
+<h4>DevOps / Continuous</h4>
+<p>Testing is automated into the CI/CD pipeline and runs on every commit. Shift-left (test earlier) and shift-right (test in production with monitoring and canary releases) both apply. Quality is everyone's responsibility, continuously.</p>
+</div></div>
 </section>
 <!-- ═══════════════════════════════════════════ TEST DESIGN ═══ -->
 <section class="sc" id="design">
-<div class="sh"><div class="sh-lbl lb-b">Test Design</div>
+<div class="sh"><div class="sh-lbl lb-b">STLC Stage · 04</div>
 <h2>Test Design Techniques</h2>
-<p>Systematic techniques for deriving test cases from requirements and specifications. Good test design maximises defect detection with minimal test cases.</p></div>
+<p>This is STLC stage two in practice: turning requirements into test cases. Good test design is the difference between testing blindly and testing systematically — it finds the most defects with the fewest, most deliberate test cases.</p></div>
+
+<div class="callout cl-b"><strong>Two families of techniques.</strong> <strong>Black-box</strong> (specification-based): derive tests from what the system should do — equivalence partitioning, boundary value analysis, decision tables, state transitions. <strong>Experience-based:</strong> draw on tester intuition — exploratory testing and error guessing. Strong engineers combine both: structured techniques for coverage, experience for the gaps techniques miss.</div>
+
+<div class="g2">
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-divide"></i></div><div><div class="card-title">Equivalence Partitioning</div><div class="card-sub">Reduce test cases without losing coverage</div></div></div>
+<ul>
+<li><strong>Principle:</strong> Inputs that produce the same behaviour form a "partition". Test one value per partition — if one passes or fails, the rest should behave the same.</li>
+<li><strong>Example — Age field (0–120):</strong> Valid partition 1–120. Invalid partitions: negatives, over 120, non-numeric.</li>
+<li><strong>Valid partition:</strong> Test one value (e.g. 25) to verify the happy path.</li>
+<li><strong>Invalid partitions:</strong> Test one from each (-1, 121, "abc") to verify each is handled.</li>
+<li><strong>Benefit:</strong> Drastically fewer test cases while keeping systematic coverage.</li>
+</ul>
+</div>
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-t"><i class="ti ti-arrows-left-right"></i></div><div><div class="card-title">Boundary Value Analysis</div><div class="card-sub">Where most bugs hide</div></div></div>
+<ul>
+<li><strong>Principle:</strong> Defects cluster at the edges of partitions. Test the exact boundaries and their immediate neighbours.</li>
+<li><strong>Formula:</strong> For a valid range min–max, test: min-1 (invalid), min, min+1, max-1, max, max+1 (invalid).</li>
+<li><strong>Example — Password (8–20 chars):</strong> Test lengths 7, 8, 9, 19, 20, 21.</li>
+<li><strong>Two-value BVA:</strong> Test only the boundary and its neighbour. Most efficient.</li>
+<li><strong>Three-value BVA:</strong> Test the boundary, one below, one above. More thorough.</li>
+<li><strong>Always pair with EP:</strong> Partitioning says what to test; BVA says where to focus within each partition.</li>
+</ul>
+</div>
+</div>
 
 <div class="chart-box"><div class="chart-title">Test Design Techniques — At a Glance</div>
 <svg viewBox="0 0 860 160" style="width:100%;max-height:160px">
@@ -861,30 +1118,6 @@ Acceptance Criteria:
 <text x="780" y="120" text-anchor="middle" font-size="11" font-weight="700" fill="#0c4d31">Checklist-Based</text>
 <text x="780" y="135" text-anchor="middle" font-size="9" fill="#0c4d31">Testing</text>
 </svg></div>
-
-<div class="g2">
-<div class="card">
-<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-divide"></i></div><div><div class="card-title">Equivalence Partitioning</div><div class="card-sub">Reduce test cases without losing coverage</div></div></div>
-<ul>
-<li><strong>Principle:</strong> Inputs that produce the same output are grouped into a "partition". Test one value from each partition — if one passes/fails, all in that partition should behave the same.</li>
-<li><strong>Example — Age field (0–120):</strong> Valid partition: 1–120. Invalid partitions: negative numbers, values over 120, non-numeric characters.</li>
-<li><strong>Valid partition:</strong> Test one value (e.g. 25) to verify the happy path works.</li>
-<li><strong>Invalid partitions:</strong> Test one value from each (-1, 121, "abc") to verify each type of invalid input is handled.</li>
-<li><strong>Benefit:</strong> Drastically reduces the number of test cases while maintaining systematic coverage.</li>
-</ul>
-</div>
-<div class="card">
-<div class="card-hd"><div class="card-ico ico-t"><i class="ti ti-arrows-left-right"></i></div><div><div class="card-title">Boundary Value Analysis</div><div class="card-sub">Where most bugs hide</div></div></div>
-<ul>
-<li><strong>Principle:</strong> Defects cluster at the edges of partitions. Test the exact boundary values and their immediate neighbours.</li>
-<li><strong>Formula:</strong> For a valid range min to max, test: min-1 (invalid), min (valid), min+1 (valid), max-1 (valid), max (valid), max+1 (invalid).</li>
-<li><strong>Example — Password (8–20 chars):</strong> Test lengths 7, 8, 9, 19, 20, 21.</li>
-<li><strong>Two-value BVA:</strong> Only test the boundary itself and its neighbour. Most efficient.</li>
-<li><strong>Three-value BVA:</strong> Test the boundary, one below, and one above. More thorough.</li>
-<li><strong>Always combine with EP:</strong> Partitioning identifies what to test. BVA identifies where to focus within each partition.</li>
-</ul>
-</div>
-</div>
 
 <div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Decision Table Testing — Combining Conditions</span><i class="ti ti-chevron-down acc-arr"></i></button>
 <div class="acc-body">
@@ -964,7 +1197,7 @@ Defect ID:          [If failed]</div></div>
 </section>
 <!-- ═══════════════════════════════════════════ MANUAL ═══ -->
 <section class="sc" id="manual">
-<div class="sh"><div class="sh-lbl lb-t">Execution</div>
+<div class="sh"><div class="sh-lbl lb-t">STLC Stage · 05</div>
 <h2>Manual &amp; Exploratory Testing</h2>
 <p>The craft that automation cannot replace. Human creativity, context awareness, and user empathy find the bugs that scripts never see.</p></div>
 
@@ -1033,7 +1266,7 @@ Defect ID:          [If failed]</div></div>
 </section>
 <!-- ═══════════════════════════════════════════ DEFECTS ═══ -->
 <section class="sc" id="defects">
-<div class="sh"><div class="sh-lbl lb-p">Defect Management</div>
+<div class="sh"><div class="sh-lbl lb-p">STLC Stage · 06</div>
 <h2>Defects, Bugs &amp; Root Cause Analysis</h2>
 <p>Complete defect management: lifecycle, classification, reporting, root cause analysis, and metrics. Defect management is a core QE competency — not a clerical task.</p></div>
 
@@ -1167,7 +1400,7 @@ Fix:        Establish SLA and timeout policy for all external integrations.
 </section>
 <!-- ═══════════════════════════════════════════ SDET ═══ -->
 <section class="sc" id="sdet">
-<div class="sh"><div class="sh-lbl lb-p">SDET</div>
+<div class="sh"><div class="sh-lbl lb-p">Discipline · Automation</div>
 <h2>Test Automation &amp; SDET Engineering</h2>
 <p>Software Development Engineer in Test: where testing expertise meets software engineering. Build automation that lasts, scales, and earns the team's trust.</p></div>
 
@@ -1324,7 +1557,7 @@ test.describe('Authentication', () => {
 </section>
 <!-- ═══════════════════════════════════════════ API ═══ -->
 <section class="sc" id="api">
-<div class="sh"><div class="sh-lbl lb-b">Integration</div>
+<div class="sh"><div class="sh-lbl lb-b">Discipline · API</div>
 <h2>API Testing</h2>
 <p>REST, GraphQL, gRPC, WebSocket, contract testing, and service virtualisation. The highest return-on-investment layer of the testing pyramid — 10-100x faster than UI tests with greater stability.</p></div>
 
@@ -1412,7 +1645,7 @@ pm.environment.set("userId", user_id);
 </section>
 <!-- ═══════════════════════════════════════════ DATA ═══ -->
 <section class="sc" id="data">
-<div class="sh"><div class="sh-lbl lb-a">Data Quality</div>
+<div class="sh"><div class="sh-lbl lb-a">Discipline · Data &amp; SQL</div>
 <h2>Data Testing &amp; SQL</h2>
 <p>ETL pipeline validation, database testing, SQL proficiency, data quality dimensions, and testing tools. The most undervalued QE specialisation — and among the most impactful.</p></div>
 
@@ -1563,7 +1796,7 @@ ORDER BY variance DESC;</div></div>
 </section>
 <!-- ═══════════════════════════════════════════ PERFORMANCE ═══ -->
 <section class="sc" id="perf">
-<div class="sh"><div class="sh-lbl lb-c">Scale</div>
+<div class="sh"><div class="sh-lbl lb-c">Discipline · Performance</div>
 <h2>Performance Testing</h2>
 <p>Ensuring systems perform correctly under expected and unexpected load. Find the breaking point before real users do.</p></div>
 
@@ -1637,7 +1870,7 @@ export default function () {
 </section>
 <!-- ═══════════════════════════════════════════ SECURITY ═══ -->
 <section class="sc" id="sec">
-<div class="sh"><div class="sh-lbl lb-c">Security</div>
+<div class="sh"><div class="sh-lbl lb-c">Discipline · Security</div>
 <h2>Security Testing</h2>
 <p>OWASP Top 10, common vulnerability types, and how to test for them. Security is every QE engineer's responsibility — not only penetration testers.</p></div>
 
@@ -1674,7 +1907,7 @@ export default function () {
 </section>
 <!-- ═══════════════════════════════════════════ AI ═══ -->
 <section class="sc" id="ai">
-<div class="sh"><div class="sh-lbl lb-p">AI Testing</div>
+<div class="sh"><div class="sh-lbl lb-p">Discipline · AI</div>
 <h2>AI and Machine Learning Testing</h2>
 <p>Testing AI-powered systems requires entirely different approaches from traditional software testing. Non-determinism, probabilistic outputs, and learned behaviours create new categories of defect.</p></div>
 
@@ -1732,7 +1965,7 @@ def test_support_bot_accuracy():
 </section>
 <!-- ═══════════════════════════════════════════ REPORTING ═══ -->
 <section class="sc" id="reporting">
-<div class="sh"><div class="sh-lbl lb-g">Reporting</div>
+<div class="sh"><div class="sh-lbl lb-g">STLC Stage · 07</div>
 <h2>Test Reporting &amp; Metrics</h2>
 <p>Complete test reporting: test summary reports, metrics, dashboards, and communicating quality to different audiences. Reporting is how QE demonstrates value and enables informed decisions.</p></div>
 
@@ -1810,7 +2043,7 @@ def test_support_bot_accuracy():
 </section>
 <!-- TOOLS -->
 <section class="sc" id="tools">
-<div class="sh"><div class="sh-lbl lb-a">Arsenal</div>
+<div class="sh"><div class="sh-lbl lb-a">Reference · Tools</div>
 <h2>Tools Directory</h2>
 <p>The complete QE toolkit across every domain. Search or filter by category.</p></div>
 <div class="search-row"><i class="ti ti-search"></i>
@@ -2006,7 +2239,7 @@ def test_support_bot_accuracy():
 </div></section>
 <!-- CICD -->
 <section class="sc" id="cicd">
-<div class="sh"><div class="sh-lbl lb-t">DevOps</div>
+<div class="sh"><div class="sh-lbl lb-t">Practice · CI/CD</div>
 <h2>CI/CD and Quality Gates</h2>
 <p>Embedding quality at every stage of the delivery pipeline. The modern QE engineer designs the quality feedback loop — not just executes tests manually.</p></div>
 
@@ -2080,7 +2313,7 @@ jobs:
 </section>
 <!-- COMMUNICATION -->
 <section class="sc" id="comm">
-<div class="sh"><div class="sh-lbl lb-g">Soft Skills</div>
+<div class="sh"><div class="sh-lbl lb-g">Practice · Communication</div>
 <h2>Communication, English and Professional Presence</h2>
 <p>Technical skills determine the ceiling. Communication skills determine how close you get to it. The highest-impact engineers combine both.</p></div>
 
@@ -2135,7 +2368,7 @@ jobs:
 </section>
 <!-- LEADERSHIP -->
 <section class="sc" id="lead">
-<div class="sh"><div class="sh-lbl lb-a">Management</div>
+<div class="sh"><div class="sh-lbl lb-a">Practice · Leadership</div>
 <h2>Leadership and Quality Management</h2>
 <p>From leading a test cycle to managing a QE team and setting quality strategy across an organisation.</p></div>
 <div class="g2">
@@ -2169,7 +2402,7 @@ jobs:
 </section>
 <!-- GROWTH -->
 <section class="sc" id="grow">
-<div class="sh"><div class="sh-lbl lb-g">Career Growth</div>
+<div class="sh"><div class="sh-lbl lb-g">Growth · Daily Practice</div>
 <h2>Daily Growth and Staying Current</h2>
 <p>A practical, sustainable system for continuous learning. The discipline changes significantly every two to three years. Consistent daily practice is the only reliable way to stay ahead.</p></div>
 
@@ -2230,7 +2463,7 @@ jobs:
 </section>
 <!-- CHECKLISTS -->
 <section class="sc" id="chk">
-<div class="sh"><div class="sh-lbl lb-g">Checklists</div>
+<div class="sh"><div class="sh-lbl lb-g">Reference · Checklists</div>
 <h2>Interactive Checklists</h2>
 <p>Practical checklists for every phase and domain. Track your progress in real time.</p></div>
 <div class="cl-wrap">
@@ -2257,7 +2490,7 @@ jobs:
 </section>
 <!-- INTERVIEW -->
 <section class="sc" id="int">
-<div class="sh"><div class="sh-lbl lb-p">Career</div>
+<div class="sh"><div class="sh-lbl lb-p">Growth · Interview Prep</div>
 <h2>Interview Preparation</h2>
 <p>Senior QE, SDET, Data Testing, and leadership interview questions with complete model answers. Use STAR: Situation, Task, Action, Result — and always quantify your impact.</p></div>
 <div class="filter-row" id="iqfr">
@@ -2273,9 +2506,42 @@ jobs:
 </section>
 <!-- ROADMAP -->
 <section class="sc" id="road">
-<div class="sh"><div class="sh-lbl lb-a">Career Roadmap</div>
+<div class="sh"><div class="sh-lbl lb-a">Growth · Roadmap</div>
 <h2>Zero to Hero: Quality Engineering Career Roadmap</h2>
 <p>The full path — from complete beginner with no experience to technical leadership across QE, SDET, and Automation roles.</p></div>
+
+<div class="callout cl-g" style="margin-bottom:14px"><strong>Two ways to grow:</strong> the cards below map the four skill levels — <em>Beginner, Intermediate, Advanced, Expert</em> — to exactly what to master at each stage. Below that, the timeline shows the same journey mapped to job titles and years. Use the levels to know <em>what to learn next</em>; use the timeline to see <em>where it leads</em>.</div>
+
+<h3 style="font-size:15px;margin:18px 0 12px;font-weight:700">Skill Levels — What to Master at Each Stage</h3>
+<div class="g2">
+<div class="card lvl-card">
+<div class="card-hd">
+  <div class="card-ico" style="background:var(--gl);color:var(--grn)"><i class="ti ti-seedling"></i></div>
+  <div><div class="card-title">Beginner</div><div class="card-sub">0 – 1 yr · You are learning the language of testing and how to think about what can break.</div></div>
+</div>
+<div class="lvl-row"><div class="lvl-k">Mindset</div><div class="lvl-v">Curiosity over correctness. Ask 'what happens if…?' constantly. It is fine not to know — it is not fine to not ask.</div></div><div class="lvl-row"><div class="lvl-k">Core skills</div><div class="lvl-v">Manual testing, writing clear test cases, writing reproducible bug reports, understanding SDLC/STLC, basic Agile.</div></div><div class="lvl-row"><div class="lvl-k">Techniques</div><div class="lvl-v">Equivalence partitioning, boundary value analysis, positive/negative testing, exploratory testing basics.</div></div><div class="lvl-row"><div class="lvl-k">Tools</div><div class="lvl-v">A bug tracker (Jira), a test-case tool, browser dev tools, Postman for basic API checks.</div></div><div class="lvl-row"><div class="lvl-k">Goal</div><div class="lvl-v">Test a real app, log 10 quality bug reports, and explain why each matters.</div></div>
+</div><div class="card lvl-card">
+<div class="card-hd">
+  <div class="card-ico" style="background:var(--bl);color:var(--blue)"><i class="ti ti-tools"></i></div>
+  <div><div class="card-title">Intermediate</div><div class="card-sub">1 – 3 yrs · You can test independently and are starting to automate and reach into APIs and databases.</div></div>
+</div>
+<div class="lvl-row"><div class="lvl-k">Mindset</div><div class="lvl-v">Shift from 'finding bugs' to 'preventing them'. Get involved before code is written.</div></div><div class="lvl-row"><div class="lvl-k">Core skills</div><div class="lvl-v">One programming language (Python/JS/Java), automation basics, API testing, SQL queries, version control (Git).</div></div><div class="lvl-row"><div class="lvl-k">Techniques</div><div class="lvl-v">Decision tables, state transition, risk-based testing, data-driven testing, basic CI integration.</div></div><div class="lvl-row"><div class="lvl-k">Tools</div><div class="lvl-v">Playwright/Selenium, Postman/REST-assured, Git, a CI tool (GitHub Actions), SQL client.</div></div><div class="lvl-row"><div class="lvl-k">Goal</div><div class="lvl-v">Build a small automation framework and integrate it into a CI pipeline.</div></div>
+</div><div class="card lvl-card">
+<div class="card-hd">
+  <div class="card-ico" style="background:var(--pl);color:var(--purp)"><i class="ti ti-rocket"></i></div>
+  <div><div class="card-title">Advanced</div><div class="card-sub">3 – 6 yrs · You own a domain, design frameworks rather than scripts, and handle non-functional testing.</div></div>
+</div>
+<div class="lvl-row"><div class="lvl-k">Mindset</div><div class="lvl-v">Think in systems. Optimise the whole quality process, not just your tests. Mentor others.</div></div><div class="lvl-row"><div class="lvl-k">Core skills</div><div class="lvl-v">Framework architecture, contract testing, performance and security fundamentals, data pipeline validation, test strategy.</div></div><div class="lvl-row"><div class="lvl-k">Techniques</div><div class="lvl-v">Page Object Model, service virtualisation/mocking, parallel execution, flaky-test triage, shift-left and shift-right.</div></div><div class="lvl-row"><div class="lvl-k">Tools</div><div class="lvl-v">k6/JMeter, OWASP ZAP, Pact, Docker, observability tools (Grafana), advanced CI/CD.</div></div><div class="lvl-row"><div class="lvl-k">Goal</div><div class="lvl-v">Define and own the test strategy for a complex product or service.</div></div>
+</div><div class="card lvl-card">
+<div class="card-hd">
+  <div class="card-ico" style="background:var(--al);color:var(--ambr)"><i class="ti ti-crown"></i></div>
+  <div><div class="card-title">Expert</div><div class="card-sub">6 yrs+ · You set quality direction across teams, influence architecture, and build quality into the culture.</div></div>
+</div>
+<div class="lvl-row"><div class="lvl-k">Mindset</div><div class="lvl-v">Quality is a competitive advantage, not a phase. Lead through influence and measurable outcomes.</div></div><div class="lvl-row"><div class="lvl-k">Core skills</div><div class="lvl-v">Org-level quality strategy, quality platforms, hiring and coaching, AI-assisted testing strategy, executive reporting.</div></div><div class="lvl-row"><div class="lvl-k">Techniques</div><div class="lvl-v">Quality engineering programs, risk-based portfolio decisions, metrics that drive behaviour, building test platforms.</div></div><div class="lvl-row"><div class="lvl-k">Tools</div><div class="lvl-v">Custom internal tooling, AI/LLM evaluation frameworks, quality dashboards, vendor and budget strategy.</div></div><div class="lvl-row"><div class="lvl-k">Goal</div><div class="lvl-v">Make quality measurably better at scale and grow the engineers who sustain it.</div></div>
+</div>
+</div>
+
+<h3 style="font-size:15px;margin:26px 0 12px;font-weight:700">Career Timeline — Job Titles &amp; Years</h3>
 <div class="rm">
 <div class="rm-phase"><div class="rm-dot" style="background:var(--grn)"></div>
 <div class="rm-hd"><div class="rm-num" style="background:var(--gl);color:var(--grn)">0</div><div><div class="rm-title">Zero: Absolute Beginner to First Job</div><div class="rm-period">0 – 6 months · no experience needed</div></div></div>
@@ -2306,7 +2572,7 @@ jobs:
 </section>
 <!-- CONFIDENCE -->
 <section class="sc" id="conf">
-<div class="sh"><div class="sh-lbl lb-t">Mindset</div>
+<div class="sh"><div class="sh-lbl lb-t">Growth · Confidence</div>
 <h2>Confidence Kit</h2>
 <p>Come here when you feel uncertain. Read every word. This is your reminder.</p></div>
 <div class="conf-banner">
@@ -2333,13 +2599,37 @@ jobs:
 /* Navigation */
 function G(id, btn) {
   document.querySelectorAll(".sc").forEach(function(s) { s.classList.remove("on"); });
-  document.querySelectorAll(".nb").forEach(function(b) { b.classList.remove("on"); });
+  document.querySelectorAll(".mi").forEach(function(b) { b.classList.remove("on"); });
   var sec = document.getElementById(id);
   if (sec) sec.classList.add("on");
-  if (btn) btn.classList.add("on");
+  document.querySelectorAll(".mi").forEach(function(b) {
+    if (b.getAttribute("onclick") && b.getAttribute("onclick").indexOf("'" + id + "'") !== -1) b.classList.add("on");
+  });
+  closeMenu();
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (id === "conf") setTimeout(animateBars, 250);
 }
+
+/* Menu toggle */
+function toggleMenu() {
+  var m = document.getElementById("megaMenu");
+  var b = document.getElementById("menuBtn");
+  var open = m.hasAttribute("hidden");
+  if (open) { m.removeAttribute("hidden"); b.classList.add("open"); b.setAttribute("aria-expanded","true"); }
+  else { closeMenu(); }
+}
+function closeMenu() {
+  var m = document.getElementById("megaMenu");
+  var b = document.getElementById("menuBtn");
+  if (m && !m.hasAttribute("hidden")) { m.setAttribute("hidden",""); }
+  if (b) { b.classList.remove("open"); b.setAttribute("aria-expanded","false"); }
+}
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeMenu(); });
+document.addEventListener("click", function(e){
+  var m = document.getElementById("megaMenu");
+  var b = document.getElementById("menuBtn");
+  if (m && !m.hasAttribute("hidden") && !m.contains(e.target) && b && !b.contains(e.target)) closeMenu();
+});
 
 /* Accordion */
 function AA(btn) {
