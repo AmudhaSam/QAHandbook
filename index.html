@@ -479,10 +479,12 @@ svg text{font-family:var(--body)}
       <button class="mi on" onclick="G('home',this)">Home</button>
       <button class="mi" onclick="G('stlc',this)">Testing Life Cycle</button>
       <button class="mi" onclick="G('fund',this)">Fundamentals</button>
+      <button class="mi" onclick="G('course',this)">Full Curriculum</button>
     </div>
     <div class="mega-grp">
       <div class="mega-h">Functional</div>
       <button class="mi" onclick="G('manual',this)">Manual &amp; Exploratory</button>
+      <button class="mi" onclick="G('webcareer',this)">Web, Backend &amp; Career</button>
       <button class="mi" onclick="G('defects',this)">Defects &amp; Bugs</button>
       <button class="mi" onclick="G('reporting',this)">Reporting</button>
     </div>
@@ -498,12 +500,14 @@ svg text{font-family:var(--body)}
       <button class="mi" onclick="G('perf',this)">Performance</button>
       <button class="mi" onclick="G('sec',this)">Security</button>
       <button class="mi" onclick="G('ai',this)">AI Testing</button>
+      <button class="mi" onclick="G('spec',this)">Specialized Testing</button>
     </div>
     <div class="mega-grp">
       <div class="mega-h">Resources</div>
       <button class="mi" onclick="G('tools',this)">Tools</button>
       <button class="mi" onclick="G('chk',this)">Checklists</button>
       <button class="mi" onclick="G('int',this)">Interview Prep</button>
+      <button class="mi" onclick="G('learn',this)">Further Learning</button>
     </div>
     <div class="mega-grp">
       <div class="mega-h">Career &amp; Growth</div>
@@ -723,6 +727,39 @@ svg text{font-family:var(--body)}
 </div>
 
 <div class="callout cl-t"><strong>Agile note:</strong> in Scrum/Kanban these phases don't disappear — they compress and repeat every sprint. Requirements analysis becomes backlog refinement, planning becomes sprint planning, and execution + defect management happen continuously inside the sprint. The discipline stays the same; the cadence gets faster.</div>
+
+<h3 style="font-size:15px;margin:22px 0 12px;font-weight:700">SDLC Models — How Testing Fits Each One</h3>
+<p style="font-size:13px;color:var(--tx2);margin-bottom:12px">The STLC runs inside a software development model. The model decides <em>when</em> testing happens and how much room you have to influence quality. Knowing the model you are in tells you when to push.</p>
+
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Waterfall Model</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body">
+<p>A strictly sequential model: Requirements → Design → Implementation → Testing → Deployment → Maintenance. Each phase must finish before the next begins.</p>
+<p><strong>Where testing fits:</strong> testing is a single late phase after all development is done. This is its biggest weakness — defects are found late, when they are most expensive to fix (up to 100x the cost versus catching them at requirements).</p>
+<p><strong>Good for:</strong> small projects with stable, well-understood, unchanging requirements (e.g. some regulated or hardware-linked systems). <strong>Risky for:</strong> anything where requirements evolve.</p>
+</div></div>
+
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>V-Model (Verification &amp; Validation)</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body">
+<p>An extension of Waterfall that pairs every development phase with a corresponding test phase, drawn as a "V". The left side descends through Requirements, System Design, Architecture, and Module design; the right side ascends through the matching test levels.</p>
+<p><strong>The pairings:</strong> Requirements ↔ Acceptance testing; System design ↔ System testing; Architecture ↔ Integration testing; Module design ↔ Unit testing.</p>
+<p><strong>Why QE loves it:</strong> test planning starts <em>alongside</em> each development phase, not after. Acceptance tests are designed when requirements are written. This is shift-left built into the model itself. Still rigid about change, but far better than Waterfall for quality.</p>
+</div></div>
+
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Agile &amp; Iterative Models</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body">
+<p>Work is delivered in short iterations (sprints), each producing a potentially shippable increment. Requirements are expected to evolve. Scrum and Kanban are the common frameworks.</p>
+<p><strong>Where testing fits:</strong> continuously, inside every sprint. QE is embedded in the team from day one — refining stories, defining acceptance criteria, automating regression, and testing each increment as it is built. There is no separate "testing phase".</p>
+<p><strong>The QE shift:</strong> from gatekeeper at the end to quality coach throughout. Whole-team ownership of quality, fast feedback, and heavy reliance on automation to keep up with the pace.</p>
+</div></div>
+
+<h3 style="font-size:15px;margin:22px 0 12px;font-weight:700">Black Box vs White Box vs Grey Box</h3>
+<div class="g2">
+<div class="card"><div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-box"></i></div><div><div class="card-title">Black Box</div><div class="card-sub">Test from the outside</div></div></div>
+<p style="font-size:12.5px;color:var(--tx2)">Test against requirements and behaviour without seeing the code. You know the inputs and expected outputs, not the internals. Techniques: equivalence partitioning, boundary value analysis, decision tables, state transition. Most functional, system, and acceptance testing is black box.</p></div>
+<div class="card"><div class="card-hd"><div class="card-ico ico-g"><i class="ti ti-code"></i></div><div><div class="card-title">White Box</div><div class="card-sub">Test from the inside</div></div></div>
+<p style="font-size:12.5px;color:var(--tx2)">Test with full knowledge of the code structure. The goal is coverage — every statement, branch, and path exercised. Done mostly by developers as unit tests. Techniques: statement, branch, and path coverage. Finds logic errors black box can miss.</p></div>
+</div>
+<div class="callout cl-a" style="margin-top:10px"><strong>Grey Box</strong> sits between the two: partial knowledge of internals (e.g. database schema, API contracts) used to design smarter external tests. Common in integration and security testing — enough insight to target weak points without full code access.</div>
 </section>
 
 <section class="sc" id="req">
@@ -1963,6 +2000,148 @@ def test_support_bot_accuracy():
     ])</div></div>
 </div></div>
 </section>
+<!-- ═══════════════════════════════════════════ SPECIALIZED ═══ -->
+<section class="sc" id="spec">
+<div class="sh"><div class="sh-lbl lb-t">Discipline · Specialized Testing</div>
+<h2>Specialized Testing Types</h2>
+<p>Beyond functional and non-functional testing lies a set of focused disciplines that matter enormously for real products: reaching global users, serving people with disabilities, and validating that a change actually improves the experience. These are the tests that separate a product that merely works from one that works <em>for everyone</em>.</p></div>
+
+<div class="callout cl-t"><strong>Why this matters:</strong> a feature can pass every functional test and still fail real users — because the text is unreadable to a screen reader, the date format is wrong for their country, or the "improvement" you shipped actually lowered conversion. Specialized testing catches what functional testing cannot see.</div>
+
+<div class="g2">
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-accessible"></i></div><div><div class="card-title">Accessibility Testing (a11y)</div><div class="card-sub">Can everyone use it?</div></div></div>
+<p style="font-size:12.5px;color:var(--tx2);margin-bottom:8px">Verifies the product is usable by people with visual, motor, auditory, or cognitive disabilities. The benchmark is the WCAG standard, organised around four principles — Perceivable, Operable, Understandable, Robust (POUR).</p>
+<ul>
+<li><strong>Screen readers:</strong> test with NVDA (Windows), VoiceOver (Mac/iOS), or TalkBack (Android). Every image needs alt text; every control needs a name.</li>
+<li><strong>Keyboard only:</strong> unplug the mouse. Can you reach and operate everything with Tab, Enter, and arrows? Is focus visible?</li>
+<li><strong>Colour contrast:</strong> text must meet a 4.5:1 ratio (3:1 for large text). Never use colour as the only signal.</li>
+<li><strong>Tools:</strong> axe DevTools, WAVE, Lighthouse, and the contrast checkers built into browsers.</li>
+</ul>
+<div class="callout cl-b" style="margin:10px 0 0"><strong>Legal note:</strong> accessibility is a legal requirement in many regions (ADA in the US, EN 301 549 in the EU). It is not optional.</div>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-a"><i class="ti ti-world-pin"></i></div><div><div class="card-title">Localization &amp; Internationalization</div><div class="card-sub">L10n &amp; i18n</div></div></div>
+<p style="font-size:12.5px;color:var(--tx2);margin-bottom:8px"><strong>Internationalization (i18n)</strong> is building the product so it <em>can</em> be adapted to any language/region. <strong>Localization (L10n)</strong> is verifying a specific adaptation is correct.</p>
+<ul>
+<li><strong>Text expansion:</strong> German and Finnish run ~30% longer than English — does the UI break or truncate?</li>
+<li><strong>Right-to-left (RTL):</strong> Arabic and Hebrew mirror the entire layout. Does it flip correctly?</li>
+<li><strong>Formats:</strong> dates (MM/DD vs DD/MM), numbers (1,000.5 vs 1.000,5), currency, time zones, address fields.</li>
+<li><strong>Encoding:</strong> does it handle non-Latin characters, accents, and emoji without corruption (mojibake)?</li>
+<li><strong>Cultural fit:</strong> colours, icons, and imagery carry different meanings across cultures.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-g"><i class="ti ti-mood-smile"></i></div><div><div class="card-title">Usability Testing</div><div class="card-sub">Is it actually easy to use?</div></div></div>
+<p style="font-size:12.5px;color:var(--tx2);margin-bottom:8px">Measures how easily real users accomplish real goals. Unlike functional testing (does it work?), usability asks: is it intuitive, efficient, and satisfying?</p>
+<ul>
+<li><strong>Task-based sessions:</strong> give a real user a goal ("buy a blue shirt") and watch — do not help. Where do they hesitate?</li>
+<li><strong>Think-aloud protocol:</strong> ask them to narrate their thoughts. Confusion surfaces fast.</li>
+<li><strong>Metrics:</strong> task success rate, time on task, error rate, and SUS (System Usability Scale) score.</li>
+<li><strong>5 users rule:</strong> testing with just 5 users typically surfaces ~85% of usability problems — you do not need hundreds.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-c"><i class="ti ti-test-pipe"></i></div><div><div class="card-title">A/B Testing</div><div class="card-sub">Which version actually wins?</div></div></div>
+<p style="font-size:12.5px;color:var(--tx2);margin-bottom:8px">Splits live traffic between two (or more) variants to measure which performs better on a real metric — conversion, click-through, retention. It is how teams replace opinion with evidence.</p>
+<ul>
+<li><strong>One variable:</strong> change one thing at a time, or you cannot attribute the result.</li>
+<li><strong>Statistical significance:</strong> wait for enough data. Stopping early gives false winners. Aim for 95% confidence.</li>
+<li><strong>QE role:</strong> verify the experiment framework assigns users correctly, tracks events accurately, and that <em>both</em> variants are bug-free — a broken B variant invalidates the whole test.</li>
+<li><strong>Guardrail metrics:</strong> watch for a variant that lifts one metric while quietly harming another (e.g. more clicks but more refunds).</li>
+</ul>
+</div>
+</div>
+
+<div class="callout cl-g" style="margin-top:14px"><strong>Where these fit in the cycle:</strong> accessibility and localization are best built in from design (shift-left) and verified before release; usability runs on prototypes and live builds; A/B testing runs in production (shift-right). Together they cover the human side of quality that automated functional checks miss entirely.</div>
+</section>
+<!-- ═══════════════════════════════════════════ WEB & CAREER ═══ -->
+<section class="sc" id="webcareer">
+<div class="sh"><div class="sh-lbl lb-b">Practice · Web, Backend &amp; Career</div>
+<h2>Web Testing, Backend &amp; Career Skills</h2>
+<p>The practical, day-to-day skills that turn knowledge into a job: how to test a web application end to end, how to look beneath the UI with browser tools and backend checks, and how to present yourself once you are ready to be hired.</p></div>
+
+<div class="callout cl-b"><strong>The full picture:</strong> a real web request touches the browser (front end), the network, the API, and the database (back end). A strong tester checks all four layers — not just what they can click. This section shows you how.</div>
+
+<div class="g2">
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-browser"></i></div><div><div class="card-title">Web Application Testing</div><div class="card-sub">Front end, end to end</div></div></div>
+<ul>
+<li><strong>Functional:</strong> every link, form, button, and workflow works as specified. Validate required fields, error messages, and success paths.</li>
+<li><strong>Cross-browser &amp; responsive:</strong> test on Chrome, Firefox, Safari, Edge, and at mobile, tablet, and desktop widths. Layout must not break.</li>
+<li><strong>Compatibility:</strong> different OS, screen sizes, and (where relevant) older browser versions your users still run.</li>
+<li><strong>Cookies &amp; sessions:</strong> login persistence, timeout behaviour, "remember me", and logout actually clearing the session.</li>
+<li><strong>Forms &amp; validation:</strong> client-side and server-side validation, special characters, max lengths, and SQL/script injection attempts.</li>
+<li><strong>Navigation &amp; state:</strong> back/forward buttons, refresh mid-flow, deep links, and broken-link checks.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-t"><i class="ti ti-tools"></i></div><div><div class="card-title">Browser DevTools for Testers</div><div class="card-sub">See beneath the page</div></div></div>
+<p style="font-size:12.5px;color:var(--tx2);margin-bottom:8px">Press F12 in any browser. DevTools is the single most useful free tool a web tester has.</p>
+<ul>
+<li><strong>Elements:</strong> inspect the DOM, check accessibility attributes, and confirm the right CSS/IDs exist for automation locators.</li>
+<li><strong>Console:</strong> watch for JavaScript errors — many silent bugs only show here.</li>
+<li><strong>Network:</strong> see every API call, its status code, payload, and timing. This is how you confirm the front end and back end agree.</li>
+<li><strong>Application:</strong> inspect cookies, local storage, and session storage directly.</li>
+<li><strong>Performance &amp; Lighthouse:</strong> measure load time, and audit accessibility, SEO, and best practices in one click.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-a"><i class="ti ti-server"></i></div><div><div class="card-title">Backend Testing Essentials</div><div class="card-sub">Where the truth lives</div></div></div>
+<ul>
+<li><strong>Database checks:</strong> confirm the UI action actually wrote the correct row, with the correct values, in the correct table. The screen can lie; the database does not.</li>
+<li><strong>API layer:</strong> validate status codes, response schema, error handling, and that business rules are enforced server-side — not just in the UI.</li>
+<li><strong>Data integrity:</strong> no orphaned records, correct foreign-key relationships, no duplicates, and constraints enforced.</li>
+<li><strong>Negative paths:</strong> what does the backend do with bad input, missing fields, or an unauthorised request? It must fail safely.</li>
+<li><strong>Tools:</strong> a SQL client for the database, Postman or similar for the API. See the API &amp; Data sections for depth.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-c"><i class="ti ti-device-mobile"></i></div><div><div class="card-title">Mobile Testing Strategy</div><div class="card-sub">A quick orientation</div></div></div>
+<ul>
+<li><strong>Device matrix:</strong> you cannot test every device. Pick a representative set based on your real users' OS versions, screen sizes, and market share.</li>
+<li><strong>Interruptions:</strong> calls, notifications, low battery, lost network — mobile apps must survive all of them gracefully.</li>
+<li><strong>Network conditions:</strong> test on slow 3G, offline, and switching between Wi-Fi and cellular.</li>
+<li><strong>Gestures &amp; orientation:</strong> tap, swipe, pinch, rotate; does the layout adapt?</li>
+<li><strong>Real vs emulator:</strong> emulators are fast for early checks; always confirm critical paths on real devices.</li>
+</ul>
+</div>
+</div>
+
+<h3 style="font-size:15px;margin:22px 0 12px;font-weight:700">Career Skills — Getting Hired</h3>
+<div class="g2">
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-g"><i class="ti ti-file-cv"></i></div><div><div class="card-title">Writing a Strong Tester Resume</div><div class="card-sub">Get past the first screen</div></div></div>
+<ul>
+<li><strong>Lead with impact, not duties:</strong> "Reduced regression time 60% by building a parallel Playwright suite" beats "Responsible for testing".</li>
+<li><strong>Quantify everything:</strong> bugs caught before release, coverage added, time saved, test cases automated. Numbers earn interviews.</li>
+<li><strong>Tailor to the role:</strong> mirror the keywords in the job description (ATS systems scan for them) — honestly, only skills you actually have.</li>
+<li><strong>Show the stack:</strong> a clear skills section — languages, automation tools, API/DB tools, CI/CD, methodologies.</li>
+<li><strong>Keep it tight:</strong> one to two pages, clean formatting, no typos. A tester with typos on their resume is a hard sell.</li>
+<li><strong>Add proof:</strong> link a GitHub with sample test frameworks, a portfolio of bug reports, or a blog. Evidence beats claims.</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-p"><i class="ti ti-briefcase"></i></div><div><div class="card-title">Freelancing &amp; Independent Work</div><div class="card-sub">Testing on your own terms</div></div></div>
+<ul>
+<li><strong>Where to start:</strong> crowd-testing platforms (uTest/Applause, Testlio, test IO) pay per validated bug or per session — a low-barrier way to build experience and a track record.</li>
+<li><strong>Freelance marketplaces:</strong> Upwork, Toptal, and Fiverr host QA contracts. A focused niche (mobile, API, accessibility) wins more than "general tester".</li>
+<li><strong>Build a portfolio:</strong> documented bug reports, a sample test plan, and an automation repo show clients what they are buying.</li>
+<li><strong>Set clear scope:</strong> agree deliverables, timelines, environments, and rates in writing before you start. Scope creep kills freelance margins.</li>
+<li><strong>Communicate like a pro:</strong> clients pay for clarity. Concise updates and reproducible reports get you rehired.</li>
+</ul>
+</div>
+</div>
+
+<div class="callout cl-g" style="margin-top:14px"><strong>Putting it together:</strong> learn to test the full stack (front end, DevTools, API, database), then prove it with a portfolio and a sharp resume. That combination — real skill plus the ability to show it — is what turns study into a paycheck, whether employed or freelance.</div>
+</section>
 <!-- ═══════════════════════════════════════════ REPORTING ═══ -->
 <section class="sc" id="reporting">
 <div class="sh"><div class="sh-lbl lb-g">STLC Stage · 07</div>
@@ -2460,6 +2639,76 @@ jobs:
 <li><strong>dbt Certification:</strong> For data QE engineers working with analytics engineering and data warehouse pipelines.</li>
 </ul></div>
 </div>
+
+<h3 style="font-size:15px;margin:24px 0 6px;font-weight:700">Complete Self-Study Curriculum</h3>
+<p style="font-size:13px;color:var(--tx2);margin-bottom:12px">A structured path from absolute beginner to job-ready, organised the way a full testing course would be. Each module links to the relevant chapter in this handbook. Work top to bottom — every module builds on the one before it.</p>
+
+<div class="g2">
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-number-1"></i></div><div><div class="card-title">Module 1 — Foundations</div><div class="card-sub">Weeks 1–3 · Beginner</div></div></div>
+<ul>
+<li>Software Development Life Cycle &amp; testing's place in it <button class="stlc-jump" onclick="G('stlc')">Open</button></li>
+<li>What testing is, the testing mindset, testing activities</li>
+<li>The Software Requirement Specification (SRS) and how to read one</li>
+<li>Writing test cases &amp; checklists <button class="stlc-jump" onclick="G('fund')">Open</button></li>
+<li>Bug reporting &amp; the bug life cycle <button class="stlc-jump" onclick="G('defects')">Open</button></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-t"><i class="ti ti-number-2"></i></div><div><div class="card-title">Module 2 — Test Design Techniques</div><div class="card-sub">Weeks 4–6 · Beginner → Intermediate</div></div></div>
+<ul>
+<li>Black box vs white box vs grey box <button class="stlc-jump" onclick="G('stlc')">Open</button></li>
+<li>Equivalence partitioning, boundary values, decision tables, state transition <button class="stlc-jump" onclick="G('fund')">Open</button></li>
+<li>Negative testing, smoke &amp; sanity, regression</li>
+<li>Risk-based testing, static vs dynamic testing</li>
+<li>Test planning &amp; estimation</li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-a"><i class="ti ti-number-3"></i></div><div><div class="card-title">Module 3 — Backend, Web &amp; Mobile</div><div class="card-sub">Weeks 7–10 · Intermediate</div></div></div>
+<ul>
+<li>Backend testing fundamentals &amp; databases <button class="stlc-jump" onclick="G('data')">Open</button></li>
+<li>API testing &amp; API testing with Postman <button class="stlc-jump" onclick="G('api')">Open</button></li>
+<li>Web application testing &amp; browser inspect tools</li>
+<li>Mobile application testing &amp; mobile test strategy <button class="stlc-jump" onclick="G('sdet')">Open</button></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-g"><i class="ti ti-number-4"></i></div><div><div class="card-title">Module 4 — Tools of the Trade</div><div class="card-sub">Weeks 11–12 · Intermediate</div></div></div>
+<ul>
+<li>Jira &amp; GitHub for bug reporting &amp; tracking <button class="stlc-jump" onclick="G('tools')">Open</button></li>
+<li>Confluence for documentation</li>
+<li>TestRail / TestLodge for test case management</li>
+<li>The wider tool landscape <button class="stlc-jump" onclick="G('tools')">Open</button></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-c"><i class="ti ti-number-5"></i></div><div><div class="card-title">Module 5 — Deep Dive &amp; Specialization</div><div class="card-sub">Weeks 13–16 · Intermediate → Advanced</div></div></div>
+<ul>
+<li>SDLC models in depth: Waterfall, V-Model, Agile <button class="stlc-jump" onclick="G('stlc')">Open</button></li>
+<li>Accessibility, localization, usability, A/B testing <button class="stlc-jump" onclick="G('spec')">Open</button></li>
+<li>Agile testing &amp; test automation foundations <button class="stlc-jump" onclick="G('sdet')">Open</button></li>
+<li>Performance &amp; security fundamentals <button class="stlc-jump" onclick="G('perf')">Open</button></li>
+</ul>
+</div>
+
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-p"><i class="ti ti-number-6"></i></div><div><div class="card-title">Module 6 — Career &amp; Job Readiness</div><div class="card-sub">Ongoing · All levels</div></div></div>
+<ul>
+<li>Preparing a strong software tester resume</li>
+<li>Interview preparation &amp; common questions <button class="stlc-jump" onclick="G('int')">Open</button></li>
+<li>Freelancing &amp; independent opportunities</li>
+<li>Communication, leadership &amp; staying current <button class="stlc-jump" onclick="G('comm')">Open</button></li>
+</ul>
+</div>
+</div>
+
+<div class="callout cl-b" style="margin-top:14px"><strong>How to use this:</strong> this curriculum mirrors the structure of a complete software-testing course. The handbook chapters give you the depth; this outline gives you the order. Pair it with the 20-minute daily routine above and you have a full self-paced program.</div>
+
 </section>
 <!-- CHECKLISTS -->
 <section class="sc" id="chk">
@@ -2503,6 +2752,179 @@ jobs:
   <button class="fchip" onclick="FIQ('tech',this)">Technical</button>
 </div>
 <div id="iqw"></div>
+</section>
+<!-- ═══════════════════════════════════════════ MASTERCLASS CURRICULUM ═══ -->
+<section class="sc" id="course">
+<div class="sh"><div class="sh-lbl lb-b">Reference · Full Curriculum</div>
+<h2>Testing Masterclass — Full Curriculum</h2>
+<p>A complete, course-style walk through software testing, organised into six parts from absolute basics to career preparation. Every topic below is explained in plain language so you can learn the whole craft in order. Use it as a syllabus: read top to bottom, or jump to a topic and expand it.</p></div>
+
+<div class="callout cl-b"><strong>How to use this:</strong> each heading is a topic; click it to expand a clear explanation. This follows a standard masterclass structure — Basics, Advanced Concepts, Platforms, Tools, Deep Dive, and Career — so nothing essential is skipped. For deeper, hands-on chapters, follow the links in each area to the matching handbook section.</div>
+
+<div class="sh" style="margin-top:26px"><div class="sh-lbl lb-b">Part 1 · Basics of Software Testing</div></div>
+<p style="font-size:13px;color:var(--tx2);margin:-6px 0 12px">The vocabulary and core habits every tester needs before anything else.</p>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Software Development Life Cycle (SDLC)</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>The SDLC is the sequence software follows from idea to retirement: requirements, design, build, test, deploy, maintain. Testing is not a single box near the end — quality activities run through every stage. Understanding the SDLC tells you when your input matters most: the earlier you raise a concern, the cheaper it is to address.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Testing Activities</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Testing is more than clicking through a screen. The core activities are: analysing what to test, designing test cases, setting up data and environment, executing tests, reporting defects, and evaluating whether you are done. Each activity has its own skills — a strong tester is deliberate about all of them, not just execution.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>The Testing Mindset</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A testing mindset is constructive skepticism. You assume nothing works until shown otherwise, and you ask 'what happens if…?' relentlessly — empty input, the wrong order, a dropped network, a hostile user. It is not negativity; it is care for the people who will depend on the software. This mindset is the single most transferable skill in the field.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Software Requirement Specification (SRS)</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>The SRS is the document describing what the system must do. For a tester it is the source of truth: every test case should trace back to a requirement. Reading an SRS critically — spotting ambiguity, missing cases, and untestable statements — is your highest-leverage early activity, because a defect caught in the SRS costs a fraction of one caught in production.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Test Cases and Checklists</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A test case is a precise, repeatable instruction: preconditions, steps, test data, and the expected result. A good one is unambiguous enough that anyone could run it and agree on pass or fail. Checklists are lighter — quick lists of things to verify, ideal for exploratory work or areas that change often. Use cases for what must be auditable; use checklists for speed and coverage of the obvious.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Bug Reporting</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A bug report's job is to get a defect understood and fixed fast. The essentials: a clear one-line summary, exact steps to reproduce, what you expected, what actually happened, plus environment, severity, and evidence (screenshot, log, video). The test of a great report: a developer can reproduce the issue without asking you a single question.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Bug Life Cycle</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A defect moves through defined states: New → Assigned → Open (being worked) → Fixed → Retest → Closed. Other paths exist: Rejected (not a defect), Duplicate, Deferred (fix later), or Reopened (the fix did not hold). Tracking this lifecycle gives you metrics — how long bugs live, how many reopen — that reveal the health of your process, not just individual bugs.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Black Box Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Black box testing checks behaviour against requirements without looking at the code. You feed inputs and verify outputs, exactly as a real user experiences the system. Most functional, system, and acceptance testing is black box. Its strength is that it tests what users actually care about; its limit is that it cannot see untested code paths hidden inside.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Black Box vs White Box</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Black box tests from the outside (behaviour, no code visibility); white box tests from the inside (code structure, aiming for statement and branch coverage, usually via unit tests written by developers). They are complementary, not rivals: white box proves the code does what the author intended; black box proves the product does what the user needs. Grey box blends partial internal knowledge into external tests.</p></div></div>
+<div class="sh" style="margin-top:26px"><div class="sh-lbl lb-t">Part 2 · Advanced Testing Concepts</div></div>
+<p style="font-size:13px;color:var(--tx2);margin:-6px 0 12px">Techniques that make your testing efficient and targeted instead of exhaustive guessing.</p>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Black Box Techniques: Equivalence & Boundary</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>You cannot test every input, so you test smartly. <strong>Equivalence partitioning</strong> groups inputs that should behave the same and tests one from each group. <strong>Boundary value analysis</strong> targets the edges of those groups — the values just below, at, and above a limit — because that is where defects cluster. Together they cut thousands of possible inputs down to a handful that find most bugs.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Black Box Techniques: Decision Tables & State Transition</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p><strong>Decision tables</strong> map combinations of conditions to expected outcomes — ideal when rules interact (e.g. discount depends on membership and order size). <strong>State transition testing</strong> models a system that behaves differently depending on its current state (logged out vs in, cart empty vs full) and tests the moves between states, including invalid ones.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Negative Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Negative testing deliberately feeds the system what it should reject: empty fields, letters in a number box, oversized files, expired tokens. The goal is graceful failure — clear errors, no crashes, no data corruption, no security holes. Users and attackers both do unexpected things; negative testing is how you find out what happens when they do.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Smoke and Sanity Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p><strong>Smoke testing</strong> is a quick, broad check that a new build is stable enough to test at all — do the core paths even work? <strong>Sanity testing</strong> is narrow and deep: after a specific fix or small change, does that area behave correctly? Smoke is 'is the build alive?'; sanity is 'did this change do what it should?'</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Regression Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Regression testing re-runs existing tests after a change to confirm nothing that used to work is now broken. New code has a habit of disturbing old behaviour through shared code and data. Because it repeats often, regression is the prime candidate for automation — a maintained automated suite lets you change code confidently and ship faster.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Risk-Based Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>When time is short (always), test by risk. Score each area by probability of failure times impact of failure, and test the highest scores first and hardest. A rarely-used cosmetic feature and the payment flow do not deserve equal attention. Risk-based testing is how experienced testers decide what to skip without guilt.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Static and Dynamic Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p><strong>Static testing</strong> examines artefacts without running them — reviews of requirements, design, and code, plus automated static analysis. <strong>Dynamic testing</strong> executes the software and observes behaviour. Static finds defects earliest and cheapest (a flawed requirement caught in review never becomes a bug); dynamic confirms real runtime behaviour. Mature teams do both.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Test Planning and Estimation</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A test plan defines scope, approach, resources, schedule, risks, and entry/exit criteria — the shared agreement on what 'tested' means for this release. Estimation turns that into time: break work into tasks, size each from history and complexity, add buffer for defects and re-tests, and communicate ranges, not false precision. Good estimates protect both quality and your credibility.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Development and Testing Environments</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Software moves through environments: <strong>Dev</strong> (developers' sandbox), <strong>Test/QA</strong> (where you verify), <strong>Staging</strong> (a production mirror for final checks), and <strong>Production</strong> (live users). Bugs often hide in environment differences — data, config, versions. Knowing which environment you are in, and how it differs from production, prevents both false alarms and missed defects.</p></div></div>
+<div class="sh" style="margin-top:26px"><div class="sh-lbl lb-a">Part 3 · Backend, Web &amp; Mobile Testing</div></div>
+<p style="font-size:13px;color:var(--tx2);margin:-6px 0 12px">Testing across the layers and devices where real software actually runs.</p>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Backend Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Backend testing verifies the parts users never see directly: databases, servers, and business logic. It includes checking that data is stored and retrieved correctly, that calculations and rules run server-side as intended, and that the database keeps its integrity (no orphaned, duplicated, or corrupted records). Because the UI can mask backend faults, testing here catches problems before they surface as mysterious user-facing bugs.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>API Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>APIs are the contracts between systems. API testing verifies each endpoint accepts the right inputs, returns the right outputs and status codes, handles errors cleanly, and enforces authentication. It is faster and more stable than UI testing and can run before any interface exists. Core checks: correct response bodies, proper status codes (200, 400, 401, 404, 500), schema validation, and behaviour under bad or missing data.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>API Testing with Postman</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Postman is a popular tool for exploring and testing APIs without writing a full framework. You send requests, inspect responses, save them into collections, and add assertion scripts that check status codes and response content automatically. Environments let you swap base URLs and tokens between dev, test, and production. Collections can then be run as automated regression suites and wired into CI.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Web Application Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Web testing covers everything a browser-based app must get right: functionality across pages and flows, compatibility across browsers and screen sizes, responsive layout, performance under load, security of forms and sessions, and accessibility. A structured approach tests each layer — does it work, does it work everywhere, is it fast, is it safe, can everyone use it?</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Inspecting Web Applications</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Browser developer tools are a tester's microscope. The Elements panel reveals the DOM and styling; the Network panel shows every request, its timing, payload, and status; the Console surfaces JavaScript errors. Learning to read these turns a vague 'the page is broken' into a precise, reproducible defect with the failing request and error already identified.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Mobile Testing Strategy</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Mobile multiplies variables: two main platforms (iOS, Android), countless device sizes, OS versions, and network conditions. A strategy decides coverage deliberately — which real devices, which emulators, which OS versions — guided by your actual user base. It also weighs native vs web vs hybrid apps, each with different testing needs.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Mobile Application Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Beyond functionality, mobile testing checks concerns unique to phones: interruptions (calls, notifications), gestures, varying screen sizes and orientations, battery and data usage, behaviour on poor or lost network, app permissions, and install/update/uninstall flows. The question is not just 'does it work?' but 'does it work on a real phone, in a real pocket, on a real commute?'</p></div></div>
+<div class="sh" style="margin-top:26px"><div class="sh-lbl lb-g">Part 4 · Software Testing Tools</div></div>
+<p style="font-size:13px;color:var(--tx2);margin:-6px 0 12px">The everyday tools that turn testing activity into trackable, shareable work.</p>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Jira for Bug &amp; Issue Tracking</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Jira is the most common tool for tracking work and defects. Testers log bugs as issues with severity, priority, status, and attachments, then watch them flow through the workflow to closure. Its value is traceability and visibility: everyone sees what is broken, who owns it, and where it stands. Linking bugs to test cases and requirements creates an auditable quality trail.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>GitHub for Issues &amp; Collaboration</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>GitHub hosts code and, through Issues, also tracks bugs and tasks. For testers working close to developers it keeps defects right next to the code that caused them, links issues to the commits and pull requests that fix them, and integrates with CI so tests run automatically on every change. Understanding GitHub's flow helps testers participate in code review and pipeline checks.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Confluence for Documentation</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Confluence is a team wiki for living documentation — test plans, strategies, how-tos, and meeting notes that everyone can find and edit. Good documentation is part of quality work: it preserves knowledge, onboards new testers, and prevents the same questions being answered repeatedly. Pairing Confluence (docs) with Jira (work items) is a common, well-integrated setup.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Test Case Management (TestRail, TestLodge)</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Test case management tools organise test cases, group them into runs, record pass/fail/blocked results, and report coverage and progress. TestRail and TestLodge are two widely used examples. Compared with spreadsheets, they give structure, history, and metrics — you can see what was tested in which release, what failed, and how coverage trends over time, which matters as a suite grows.</p></div></div>
+<div class="sh" style="margin-top:26px"><div class="sh-lbl lb-p">Part 5 · Deep Dive in Software Testing</div></div>
+<p style="font-size:13px;color:var(--tx2);margin:-6px 0 12px">Process models and specialized testing types that round out a complete tester.</p>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Waterfall Model</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A sequential model where each phase finishes before the next begins, with testing as a late stage. Simple to manage and suited to stable, well-defined requirements, but its late testing makes defects expensive and change difficult. Knowing it matters because many organisations still use it, and because it explains why 'shift-left' was such an important idea.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>V-Model</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>The V-Model pairs each development phase with a matching test level: requirements with acceptance testing, system design with system testing, architecture with integration testing, module design with unit testing. Test planning starts alongside each development phase rather than after — shift-left built into the model. Still change-averse, but far better for quality than plain Waterfall.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Agile Process Management</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Agile delivers software in short iterations with evolving requirements and close collaboration. Frameworks like Scrum (fixed-length sprints) and Kanban (continuous flow) structure the work. For testers, Agile means continuous involvement, fast feedback, and shared ownership of quality rather than a separate testing phase at the end.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Agile Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Agile testing embeds quality in every sprint: refining stories with testable acceptance criteria, testing increments as they are built, automating regression to keep pace, and giving feedback continuously. The tester shifts from end-of-line gatekeeper to in-team quality coach. Heavy reliance on automation is what makes testing keep up with rapid delivery.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Test Automation</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Automation uses code to run tests repeatedly and reliably — ideal for stable, frequently-run checks like regression and smoke. It is an investment: scripts must be written and maintained, so automate what pays back (repetitive, stable, high-value paths) and keep exploratory and one-off testing manual. Good automation is engineered like product code, not recorded and forgotten.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Localization Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Localization (L10n) testing verifies a product works correctly for a specific language and region: translated and well-fitting text, correct date/number/currency formats, right-to-left layouts where needed, proper character encoding, and culturally appropriate content. It ensures the product feels native to users everywhere, not just in its original locale.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Accessibility Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Accessibility (a11y) testing confirms people with disabilities can use the product — verified against WCAG and its POUR principles (Perceivable, Operable, Understandable, Robust). Practical checks: screen-reader compatibility, full keyboard operation, sufficient colour contrast, and meaningful alternative text. In many regions it is also a legal requirement, not a nice-to-have.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Usability Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Usability testing measures how easily real users achieve real goals — is the product intuitive, efficient, and satisfying? Methods include task-based sessions where you watch without helping, think-aloud narration, and metrics like task success rate and the System Usability Scale. Famously, testing with just five users surfaces most usability problems.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>A/B Testing</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A/B testing splits live traffic between two variants and measures which performs better on a real metric like conversion. Change one variable at a time, wait for statistical significance before declaring a winner, and watch guardrail metrics so a gain in one area is not quietly hurting another. The tester's role is ensuring both variants are bug-free and the tracking is accurate.</p></div></div>
+<div class="sh" style="margin-top:26px"><div class="sh-lbl lb-c">Part 6 · Interview &amp; Career Preparation</div></div>
+<p style="font-size:13px;color:var(--tx2);margin:-6px 0 12px">Turning testing skill into a job — and a career that keeps growing.</p>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Preparing a Strong Tester Resume</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>A tester's resume should show impact, not just duties. Lead with what you achieved: defects caught before release, automation that cut regression time, coverage you improved — quantified wherever possible. List concrete skills (test types, tools, languages, domains) honestly. Keep it clean and one to two pages, and tailor the top section to the specific role. Recruiters skim; make your strongest evidence impossible to miss.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Preparing for the Interview</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Interviews test three things: fundamentals (can you explain core concepts clearly?), practical skill (can you design tests for a given feature on the spot?), and judgment (how do you prioritise, handle disagreement, decide when to ship?). Prepare by explaining concepts out loud, practising test-design exercises, and preparing STAR stories — Situation, Task, Action, Result — from your real experience, always quantifying the result.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Common Interview Questions</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Expect questions like: how would you test a login page (or a pen, or a vending machine)? What is the difference between severity and priority? How do you decide what to test when time is short? What makes a good bug report? How do you handle a developer who says 'it works on my machine'? The best answers show structured thinking and real trade-offs, not memorised definitions. The Interview Prep section of this handbook has detailed model answers.</p></div></div>
+<div class="acc"><button class="acc-btn" onclick="AA(this)"><span>Freelancing &amp; Independent Work</span><i class="ti ti-chevron-down acc-arr"></i></button>
+<div class="acc-body"><p>Testing skills travel well into freelance and contract work — crowd-testing platforms, short-term contracts, and independent consulting. Success as a freelancer adds business skills to testing ones: finding clients, scoping and pricing work clearly, communicating findings to non-technical stakeholders, and delivering reliably. It offers flexibility and variety in exchange for handling your own pipeline and stability.</p></div></div>
+
+<div class="callout cl-g" style="margin-top:18px"><strong>Finished the curriculum?</strong> You now have the full map of software testing. Next: pick one area to go deep (automation, API, data, or security), build a small portfolio project, and use the Roadmap and Interview Prep sections to turn this knowledge into a role.</div>
+</section>
+<!-- ═══════════════════════════════════════════ FURTHER LEARNING ═══ -->
+<section class="sc" id="learn">
+<div class="sh"><div class="sh-lbl lb-g">Resources · Further Learning</div>
+<h2>Further Learning</h2>
+<p>This handbook gives you the concepts. To go deeper, these are reputable places to learn, practise, and stay current. Free resources are marked clearly; paid courses are noted so you can decide what is worth your money. Links point you to the original source — always learn from the people who made the material.</p></div>
+
+<div class="callout cl-b"><strong>How to choose:</strong> start with the free communities and documentation below — they will take you a long way. Reach for a paid course only when you want a structured, guided path through a specific area and have the budget for it.</div>
+
+<h3 style="font-size:15px;margin:18px 0 12px;font-weight:700">Free Communities &amp; Reference</h3>
+<div class="g2">
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-g"><i class="ti ti-users-group"></i></div><div><div class="card-title">Communities</div><div class="card-sub">Free · ask, share, stay current</div></div></div>
+<ul>
+<li><strong>Ministry of Testing</strong> — ministryoftesting.com. The largest global testing community: free articles, the 30 Days challenges, forums, and an active Slack.</li>
+<li><strong>Software Testing Stack Exchange</strong> — sqa.stackexchange.com. Q&amp;A for specific testing problems.</li>
+<li><strong>r/QualityAssurance</strong> — reddit.com/r/QualityAssurance. Career questions, tool debates, real-world advice.</li>
+<li><strong>Test Automation University</strong> — testautomationu.applitools.com. Free, high-quality automation courses by well-known practitioners.</li>
+</ul>
+</div>
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-b"><i class="ti ti-book-2"></i></div><div><div class="card-title">Reference &amp; Blogs</div><div class="card-sub">Free · authoritative reading</div></div></div>
+<ul>
+<li><strong>Martin Fowler</strong> — martinfowler.com. Reference-grade writing on the testing pyramid, CI/CD, and architecture.</li>
+<li><strong>Google Testing Blog</strong> — testing.googleblog.com. How testing works at scale, from Google engineers.</li>
+<li><strong>OWASP</strong> — owasp.org. The authoritative, free source for security testing (Top 10, Testing Guide, ZAP).</li>
+<li><strong>web.dev &amp; MDN</strong> — web.dev, developer.mozilla.org. Accessibility, performance, and web platform guidance.</li>
+</ul>
+</div>
+</div>
+
+<h3 style="font-size:15px;margin:20px 0 12px;font-weight:700">Practice Platforms</h3>
+<div class="g2">
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-t"><i class="ti ti-code"></i></div><div><div class="card-title">Hands-on Practice</div><div class="card-sub">Free / freemium</div></div></div>
+<ul>
+<li><strong>SQL:</strong> Mode Analytics SQL Tutorial, LeetCode Database, HackerRank SQL, SQLZoo.</li>
+<li><strong>Automation sandboxes:</strong> the-internet.herokuapp.com, automationpractice sites, and SauceDemo for safe UI test targets.</li>
+<li><strong>API practice:</strong> reqres.in, JSONPlaceholder, and the public Restful-Booker API.</li>
+<li><strong>Bug-hunting:</strong> public bug bounty learning labs (e.g. PortSwigger Web Security Academy — free).</li>
+</ul>
+</div>
+<div class="card">
+<div class="card-hd"><div class="card-ico ico-a"><i class="ti ti-certificate"></i></div><div><div class="card-title">Certifications</div><div class="card-sub">Paid · recognised credentials</div></div></div>
+<ul>
+<li><strong>ISTQB Foundation</strong> — the industry-standard entry credential. Start here.</li>
+<li><strong>ISTQB Advanced (CTAL-TA / TM)</strong> — strong signal for senior and lead roles.</li>
+<li><strong>Cloud Practitioner (AWS / Azure / GCP)</strong> — understanding where systems run.</li>
+<li><strong>CEH</strong> — for security-focused testers; valued in fintech, healthcare.</li>
+</ul>
+</div>
+</div>
+
+<h3 style="font-size:15px;margin:20px 0 12px;font-weight:700">Structured Paid Courses</h3>
+<div class="callout cl-a"><strong>A note on paid courses:</strong> these are commercial products owned by their creators. This handbook does not reproduce their material — it points you to the source so you can buy and learn from them directly. Course catalogues and prices change often, so search the platform for the latest before enrolling.</div>
+<div class="card" style="margin-top:12px">
+<div class="card-hd"><div class="card-ico ico-c"><i class="ti ti-school"></i></div><div><div class="card-title">Where to find guided courses</div><div class="card-sub">Paid · structured, instructor-led paths</div></div></div>
+<ul>
+<li><strong>Udemy</strong> — udemy.com. A large catalogue of software-testing courses (manual, automation, API, mobile, interview prep) from independent instructors. Look for highly-rated, recently-updated courses with many reviews. The "Software Testing Masterclass" and similar full-curriculum courses live here.</li>
+<li><strong>Coursera / edX</strong> — university and vendor-backed programs, often with certificates.</li>
+<li><strong>Test Automation University</strong> — free but structured like a paid bootcamp; a great starting point before spending money.</li>
+<li><strong>Pluralsight / LinkedIn Learning</strong> — subscription libraries with QE and SDET learning paths.</li>
+</ul>
+</div>
+
+<div class="callout cl-g" style="margin-top:14px"><strong>The honest path:</strong> you can become job-ready almost entirely on free resources plus this handbook. Paid courses are useful for structure and accountability, not because the knowledge is locked away. Spend on a certification or a well-reviewed course when you want a guided path — not because you think free learning is somehow lesser.</div>
 </section>
 <!-- ROADMAP -->
 <section class="sc" id="road">
